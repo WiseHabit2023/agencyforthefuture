@@ -257,6 +257,27 @@
       .talent-collabs--names { gap: 14px; }
       .talent-collabs--names .talent-collab__name { font-size: 16px; }
     }
+  
+      /* ── Services (from the pitch deck) ── */
+    .talent-services { list-style: none; display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 48px 32px; }
+    .talent-service { min-width: 0; }
+    .talent-service__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #e8e8e8; margin-bottom: 20px; }
+    .talent-service__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .talent-service__num { font-size: 17px; font-weight: 350; line-height: 1.4; }
+    .talent-service__title { font-size: clamp(22px, 1.7vw, 26px); font-weight: 350; line-height: 1.2; letter-spacing: -0.3px; margin-top: 4px; }
+    .talent-service__text { font-size: 16px; line-height: 1.7; margin-top: 14px; }
+    .talent-service__list { list-style: none; font-size: 16px; line-height: 1.5; margin-top: 14px; }
+    .talent-service__list li { position: relative; padding: 3px 0 3px 18px; }
+    .talent-service__list li::before { content: '•'; position: absolute; left: 2px; top: 3px; }
+    /* fewer than 4 services: card-sized, spread edge to edge */
+    .talent-services--spread { display: flex; justify-content: space-between; }
+    .talent-services--spread > .talent-service { width: calc((100% - 96px) / 4); }
+    @media (max-width: 1100px) {
+      .talent-services { grid-template-columns: repeat(2, 1fr); }
+      .talent-services--spread { display: grid; }
+      .talent-services--spread > .talent-service { width: auto; }
+    }
+    @media (max-width: 600px) { .talent-services { grid-template-columns: 1fr; gap: 40px; } }
   </style>
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
   <meta name="description" content="Łukasz Klimek, photographer and creative producer based in Warsaw and Berlin. Fine art portraiture, editorial photography, brand campaigns, multimedia projects." />
@@ -461,6 +482,39 @@
           <p class="body-text">He also develops social projects, including “Historie bezdomnością pisane” (Stories Written by Homelessness) and “Moja i Twoja niepełnosprawność” (My and Your Disability). He led photography workshops for people with disabilities as part of Lodołamacze 2025, and has photographed veterans of the Warsaw Uprising.</p>
           <p class="body-text">He creates live portraits at conferences and events. In a mobile studio, during short sessions with participants, he produces both personal branding and fine art portraits, including at the Lust for Life conference. As a creative producer, he brings together the concept, the work with the people in front of the lens and the production of visual material, assembling collaborators to suit the needs of each project. He is drawn to a psychological approach, because behind everything there is a person.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ══ SERVICES ══ -->
+    <section class="talent-section" id="services">
+      <div class="inner">
+        <h2 class="section-title">Services</h2>
+        <ul class="talent-services" style="--cols:4">
+          <li class="talent-service">
+            <div class="talent-service__media"><img src="../img/ct-klimek-service-1.webp" alt="Brand portrait by Łukasz Klimek" loading="lazy" /></div>
+            <p class="talent-service__num">01</p>
+            <h3 class="talent-service__title">Brand &amp; Personal Portraits</h3>
+              <p class="talent-service__text">Authorial fine art portrait and branding sessions that put the people behind a company or product in front of the lens, while still presenting the values of the brand.</p>
+          </li>
+          <li class="talent-service">
+            <div class="talent-service__media"><img src="../img/ct-klimek-service-2.webp" alt="Campaign portrait by Łukasz Klimek" loading="lazy" /></div>
+            <p class="talent-service__num">02</p>
+            <h3 class="talent-service__title">Campaign Photography &amp; Production</h3>
+              <p class="talent-service__text">Concept, photo and video team, and full production for brand and fashion campaigns, built around real stories.</p>
+          </li>
+          <li class="talent-service">
+            <div class="talent-service__media"><img src="../img/ct-klimek-service-3.webp" alt="Event photography by Łukasz Klimek" loading="lazy" /></div>
+            <p class="talent-service__num">03</p>
+            <h3 class="talent-service__title">Events &amp; Live Portrait Studio</h3>
+              <p class="talent-service__text">A mobile studio delivering on-the-spot portraits of guests, speakers or teams during conferences, premieres and corporate events.</p>
+          </li>
+          <li class="talent-service">
+            <div class="talent-service__media"><img src="../img/ct-klimek-service-4.webp" alt="Black and white portrait by Łukasz Klimek" loading="lazy" /></div>
+            <p class="talent-service__num">04</p>
+            <h3 class="talent-service__title">Dedicated Projects</h3>
+              <p class="talent-service__text">An ongoing authorial portrait-and-interview series, seeking partners for its next exhibitions and publications.</p>
+          </li>
+        </ul>
       </div>
     </section>
 

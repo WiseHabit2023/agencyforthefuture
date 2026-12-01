@@ -257,6 +257,27 @@
       .talent-collabs--names { gap: 14px; }
       .talent-collabs--names .talent-collab__name { font-size: 16px; }
     }
+  
+      /* ── Services (from the pitch deck) ── */
+    .talent-services { list-style: none; display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 48px 32px; }
+    .talent-service { min-width: 0; }
+    .talent-service__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #e8e8e8; margin-bottom: 20px; }
+    .talent-service__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .talent-service__num { font-size: 17px; font-weight: 350; line-height: 1.4; }
+    .talent-service__title { font-size: clamp(22px, 1.7vw, 26px); font-weight: 350; line-height: 1.2; letter-spacing: -0.3px; margin-top: 4px; }
+    .talent-service__text { font-size: 16px; line-height: 1.7; margin-top: 14px; }
+    .talent-service__list { list-style: none; font-size: 16px; line-height: 1.5; margin-top: 14px; }
+    .talent-service__list li { position: relative; padding: 3px 0 3px 18px; }
+    .talent-service__list li::before { content: '•'; position: absolute; left: 2px; top: 3px; }
+    /* fewer than 4 services: card-sized, spread edge to edge */
+    .talent-services--spread { display: flex; justify-content: space-between; }
+    .talent-services--spread > .talent-service { width: calc((100% - 96px) / 4); }
+    @media (max-width: 1100px) {
+      .talent-services { grid-template-columns: repeat(2, 1fr); }
+      .talent-services--spread { display: grid; }
+      .talent-services--spread > .talent-service { width: auto; }
+    }
+    @media (max-width: 600px) { .talent-services { grid-template-columns: 1fr; gap: 40px; } }
   </style>
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
   <meta name="description" content="Marcin Szczelina, architecture critic and curator based in Warsaw, founder and editor-in-chief of ArchiSnob. Exhibitions, festivals, juries and talks on architecture and design." />
@@ -458,6 +479,34 @@
           <p class="body-text">He curates PULSE, an international festival and platform that maps and connects the creative scene of Central Europe, with editions in Prague and Ostrava. In 2021 he was artistic director of the Warsaw Home &amp; Contract fair. He hosts Salon Warszawski, a show where his two passions, architecture and cooking, meet around the table, and since 2017 he has organised Architects Play for WOŚP, charity auctions supporting the Great Orchestra of Christmas Charity.</p>
           <p class="body-text">His texts have appeared in international magazines such as Domus, Aesthetica and Azure. Together with Wise Habit he develops ArchiSnob events and conferences that connect architecture, design and business, including Lust for Life. Lust for Business. at the SARP headquarters in Warsaw.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ══ SERVICES ══ -->
+    <section class="talent-section" id="services">
+      <div class="inner">
+        <h2 class="section-title">Services</h2>
+        <ul class="talent-services talent-services--spread" style="--cols:4">
+          <li class="talent-service">
+            <div class="talent-service__media"><img src="../img/ct-szczelina-service-1.webp" alt="ArchiSnob magazine cover" loading="lazy" /></div>
+            <p class="talent-service__num">01</p>
+            <h3 class="talent-service__title">ArchiSnob Magazine</h3>
+              <p class="talent-service__text">Founder and editor-in-chief of ArchiSnob, a bilingual (PL/EN) quarterly and daily online platform on architecture, design and culture.</p>
+          </li>
+          <li class="talent-service">
+            <div class="talent-service__media"><img src="../img/ct-szczelina-service-2.webp" alt="Marcin Szczelina in Salon Warszawski" loading="lazy" /></div>
+            <p class="talent-service__num">02</p>
+            <h3 class="talent-service__title">Salon Warszawski</h3>
+              <p class="talent-service__text">A YouTube format: Marcin invites four extraordinary guests from architecture, design and culture and cooks dishes inspired by Polish flavours with a modern twist. While they cook and eat together, they talk about the spaces around us, uncovering the secrets of architecture and design.</p>
+          </li>
+          <li class="talent-service">
+            <div class="talent-service__media"><img src="../img/ct-szczelina-service-3.webp" alt="Marcin Szczelina at PULSE festival" loading="lazy" /></div>
+            <p class="talent-service__num">03 & 04</p>
+            <h3 class="talent-service__title">Curated Talks, Conferences &amp; Jury</h3>
+              <p class="talent-service__text">Marcin shares his expertise on architecture, design and sustainability at conferences and industry events worldwide.</p>
+              <p class="talent-service__text">He has served as a juror at leading events, including the Mies van der Rohe Award, the SIMON Prize and the Venice Architecture Biennale.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
