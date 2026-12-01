@@ -103,61 +103,24 @@
     .about-bento-card.c8 { grid-column: 5/9; grid-row: 3; }
     .about-bento-card.c9 { grid-column: 9/13; grid-row: 3; }
 
-    /* ── Team ── */
+    /* ── Team (core team, mirrors the pitch deck slide) ── */
     .about-team { padding: 80px 0; }
     .about-team__inner { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-h); }
-    .about-team__top { margin-bottom: 48px; }
-    .about-team__eyebrow { font-size: 15px; font-weight: 350; opacity: 1; margin-bottom: 16px; }
-    .about-team__title { font-size: clamp(28px, 3.2vw, 42px); font-weight: 300; letter-spacing: -0.5px; }
+    .about-team .section-title { padding-bottom: 20px; border-bottom: 1px solid var(--black); margin-bottom: 36px; }
 
-    .about-team-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 44px 32px;
-    }
-    .about-team-card { display: flex; flex-direction: column; }
-
-    .about-team-photo {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      border-radius: 4px;
-      background: var(--bg);
-    }
-    .about-team-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .about-team-bio {
-      position: absolute; inset: 0;
-      background: rgba(20, 20, 20, 0.86);
-      color: #fff;
-      padding: 28px;
-      font-size: 19px;
-      line-height: 1.5;
-      overflow-y: auto;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .about-team-photo:hover .about-team-bio,
-    .about-team-photo:focus-within .about-team-bio { opacity: 1; pointer-events: auto; }
-
-    .about-team-info { padding-top: 18px; }
-    .about-team-name { font-size: 19px; font-weight: 350; margin-bottom: 10px; }
-    .about-team-divider { border-top: 1px solid var(--black); margin-bottom: 10px; }
-    .about-team-role { font-size: 14px; color: var(--black); opacity: 1; margin-bottom: 14px; }
-    .about-team-links { display: flex; gap: 12px; align-items: center; }
-    .about-team-links a { display: inline-flex; align-items: center; }
-    .team-social-icon { opacity: 1; filter: brightness(0); transition: opacity 0.2s ease; }
-    .team-social-icon:hover { opacity: 0.6; }
-    .team-social-icon img { width: 26px; height: 26px; }
-
-    .about-team-card--open .about-team-photo {
-      display: flex; align-items: center; justify-content: center;
-      border: 1px dashed var(--black);
-    }
-    .about-team-card--open .about-team-photo p {
-      max-width: 220px; text-align: center; font-size: 16px; padding: 24px; opacity: 1;
-    }
+    /* Row 1: two horizontal lead cards (photo left, text right). Row 2: six equal squares. */
+    .team-core { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 40px; }
+    .team-rest { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+    .team-member { min-width: 0; }
+    .team-member--lead { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: start; }
+    .team-member__photo { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #e8e8e8; }
+    .team-member--lead .team-member__photo { aspect-ratio: 22 / 25; }
+    .team-member__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .team-member__info { padding-top: 14px; }
+    .team-member--lead .team-member__info { padding-top: 0; }
+    .team-member__name { font-size: clamp(19px, 1.5vw, 24px); font-weight: 350; line-height: 1.2; letter-spacing: -0.2px; }
+    .team-member__role { font-size: 15px; font-weight: 350; line-height: 1.4; margin-top: 6px; }
+    .team-member__bio { font-size: 16px; line-height: 1.7; margin-top: 16px; }
 
     @media (max-width: 900px) {
       .about-office-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -165,11 +128,13 @@
       .about-fullimg-wrap img { height: 260px; }
       .about-bento-grid { grid-template-columns: 1fr 1fr; }
       .about-bento-card { grid-column: auto !important; grid-row: auto !important; min-height: 180px; }
-      .about-team-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .team-core { grid-template-columns: 1fr; gap: 48px; }
+      .team-rest { grid-template-columns: repeat(3, 1fr); gap: 28px 16px; }
     }
     @media (max-width: 600px) {
       .about-bento-grid { grid-template-columns: 1fr; }
-      .about-team-grid { grid-template-columns: 1fr; }
+      .team-member--lead { grid-template-columns: 1fr; gap: 16px; }
+      .team-rest { grid-template-columns: 1fr 1fr; }
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
@@ -321,145 +286,79 @@
     </section>
 
     <!-- ══ TEAM ══ -->
-    <section class="about-team" id="team" style="display:none">
+    <section class="about-team" id="team">
       <div class="about-team__inner">
-        <div class="about-team__top">
-          <p class="about-team__eyebrow">our team</p>
-          <h2 class="about-team__title">Built by professionals with adaptive mindset</h2>
-        </div>
-        <div class="about-team-grid">
+        <h2 class="section-title">Core Team</h2>
+        <div class="team-core">
 
-          <!-- Marcelina -->
-          <div class="about-team-card">
-            <div class="about-team-photo" tabindex="0">
-              <img src="../img/Conference_host_Marcelina_Plichta.webp" alt="Marcelina" loading="lazy" />
-              <div class="about-team-bio">School of Form lecturer, strategist, entrepreneur, businesswoman, trendsetter with an LLM degree. Experienced in various business fields in an international environment. Business consultant, former CEO at Tre Product and CPO at Mudita.</div>
+          <article class="team-member team-member--lead">
+            <div class="team-member__photo"><img src="../img/team-marcelina-plichta-wabnik.webp" alt="Marcelina Plichta-Wabnik" width="440" height="500" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Marcelina Plichta-Wabnik</h3>
+              <p class="team-member__role">Co-founder &amp; CEO</p>
+              <p class="team-member__bio">Founder and CEO of Wise Habit, strategist helping brands grow in a coherent, authentic and scalable way. Specialist in brand building and product commercialization, she has brought over 300 products to market. Lecturer at SWPS and co-creator of the “Design Biznes” programme with IPK. Former CPO at Mudita, with experience at Motorola, EMC/Dell and Securitas. Creator of the Lust for Life, Lust for Business conference.</p>
             </div>
-            <div class="about-team-info">
-              <p class="about-team-name">Marcelina</p>
-              <div class="about-team-divider"></div>
-              <p class="about-team-role">CEO &amp; Strategist</p>
-              <div class="about-team-links">
-                <a href="#" aria-label="LinkedIn" class="team-social-icon"><img src="../img/LinkedIn%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-                <a href="mailto:office@wisehabit.com" aria-label="Email" class="team-social-icon"><img src="../img/Mail%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-              </div>
+          </article>
+
+          <article class="team-member team-member--lead">
+            <div class="team-member__photo"><img src="../img/team-martyna-piasciak.webp" alt="Martyna Piaściak" width="440" height="500" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Martyna Piaściak</h3>
+              <p class="team-member__role">Head of Design</p>
+              <p class="team-member__bio">Industrial designer and consultant driven by a commitment to circularity and sustainability in product design. Creates award-winning products. Honoured as Designer of the Year 2023 by the Polish Institute of Industrial Design. Experienced in various domains, including consumer electronics, watches and furnishings. Leads projects from in-depth research to collaborative ideation and meticulous development. Member of the Polish Design Association.</p>
             </div>
+          </article>
+
+          <div class="team-rest">
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-igor-czyhin.webp" alt="Igor Czyhin" width="280" height="280" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Igor Czyhin</h3>
+              <p class="team-member__role">Sales Director</p>
+            </div>
+          </article>
+
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-paulina-biedrzycka.webp" alt="Paulina Biedrzycka" width="280" height="280" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Paulina Biedrzycka</h3>
+              <p class="team-member__role">Head of Back Office</p>
+            </div>
+          </article>
+
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-wiktoria-sztachelska.webp" alt="Wiktoria Sztachelska" width="280" height="280" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Wiktoria Sztachelska</h3>
+              <p class="team-member__role">Content Manager</p>
+            </div>
+          </article>
+
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-mikolaj-markowski.webp" alt="Mikołaj Markowski" width="280" height="280" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Mikołaj Markowski</h3>
+              <p class="team-member__role">Designer &amp; Maker</p>
+            </div>
+          </article>
+
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-franciszek-mojsak.webp" alt="Franciszek Mojsak" width="280" height="280" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Franciszek Mojsak</h3>
+              <p class="team-member__role">IT Manager</p>
+            </div>
+          </article>
+
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-supporting-specialists.webp" alt="" width="800" height="800" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Supporting Specialists</h3>
+              <p class="team-member__role">Extending our core design team per project</p>
+            </div>
+          </article>
+
           </div>
-
-          <!-- Martyna -->
-          <div class="about-team-card">
-            <div class="about-team-photo" tabindex="0">
-              <img src="../img/Conference_host_Marcelina_Plichta.webp" alt="Martyna" loading="lazy" />
-              <div class="about-team-bio">Driven by a commitment to sustainability and circularity in design, focused on experiences and meanings. Designer and strategist, honored by Red Dot Design Award, IF Design Award, German Design Award and other.</div>
-            </div>
-            <div class="about-team-info">
-              <p class="about-team-name">Martyna</p>
-              <div class="about-team-divider"></div>
-              <p class="about-team-role">Head of Design</p>
-              <div class="about-team-links">
-                <a href="#" aria-label="LinkedIn" class="team-social-icon"><img src="../img/LinkedIn%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-                <a href="mailto:office@wisehabit.com" aria-label="Email" class="team-social-icon"><img src="../img/Mail%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Igor -->
-          <div class="about-team-card">
-            <div class="about-team-photo" tabindex="0">
-              <img src="../img/Conference_host_Marcelina_Plichta.webp" alt="Igor" loading="lazy" />
-              <div class="about-team-bio"><!-- TODO: dodaj bio Igora -->Bio coming soon.</div>
-            </div>
-            <div class="about-team-info">
-              <p class="about-team-name">Igor</p>
-              <div class="about-team-divider"></div>
-              <p class="about-team-role">Head of Sales</p>
-              <div class="about-team-links">
-                <a href="#" aria-label="LinkedIn" class="team-social-icon"><img src="../img/LinkedIn%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-                <a href="mailto:office@wisehabit.com" aria-label="Email" class="team-social-icon"><img src="../img/Mail%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Mikołaj -->
-          <div class="about-team-card">
-            <div class="about-team-photo" tabindex="0">
-              <img src="../img/Conference_host_Marcelina_Plichta.webp" alt="Mikołaj" loading="lazy" />
-              <div class="about-team-bio"><!-- TODO: dodaj bio Mikołaja -->Bio coming soon.</div>
-            </div>
-            <div class="about-team-info">
-              <p class="about-team-name">Mikołaj</p>
-              <div class="about-team-divider"></div>
-              <p class="about-team-role">Industrial Designer</p>
-              <div class="about-team-links">
-                <a href="#" aria-label="LinkedIn" class="team-social-icon"><img src="../img/LinkedIn%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-                <a href="mailto:office@wisehabit.com" aria-label="Email" class="team-social-icon"><img src="../img/Mail%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Wiktoria -->
-          <div class="about-team-card">
-            <div class="about-team-photo" tabindex="0">
-              <img src="../img/Conference_host_Marcelina_Plichta.webp" alt="Wiktoria" loading="lazy" />
-              <div class="about-team-bio"><!-- TODO: dodaj bio Wiktorii -->Bio coming soon.</div>
-            </div>
-            <div class="about-team-info">
-              <p class="about-team-name">Wiktoria</p>
-              <div class="about-team-divider"></div>
-              <p class="about-team-role">Copywriter</p>
-              <div class="about-team-links">
-                <a href="#" aria-label="LinkedIn" class="team-social-icon"><img src="../img/LinkedIn%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-                <a href="mailto:office@wisehabit.com" aria-label="Email" class="team-social-icon"><img src="../img/Mail%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Franek -->
-          <div class="about-team-card">
-            <div class="about-team-photo" tabindex="0">
-              <img src="../img/Conference_host_Marcelina_Plichta.webp" alt="Franek" loading="lazy" />
-              <div class="about-team-bio"><!-- TODO: dodaj bio Franka -->Bio coming soon.</div>
-            </div>
-            <div class="about-team-info">
-              <p class="about-team-name">Franek</p>
-              <div class="about-team-divider"></div>
-              <p class="about-team-role">IT Specialist</p>
-              <div class="about-team-links">
-                <a href="#" aria-label="LinkedIn" class="team-social-icon"><img src="../img/LinkedIn%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-                <a href="mailto:office@wisehabit.com" aria-label="Email" class="team-social-icon"><img src="../img/Mail%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Paulina -->
-          <div class="about-team-card">
-            <div class="about-team-photo" tabindex="0">
-              <img src="../img/Conference_host_Marcelina_Plichta.webp" alt="Paulina" loading="lazy" />
-              <div class="about-team-bio"><!-- TODO: dodaj bio Pauliny -->Bio coming soon.</div>
-            </div>
-            <div class="about-team-info">
-              <p class="about-team-name">Paulina</p>
-              <div class="about-team-divider"></div>
-              <p class="about-team-role">Backoffice</p>
-              <div class="about-team-links">
-                <a href="#" aria-label="LinkedIn" class="team-social-icon"><img src="../img/LinkedIn%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-                <a href="mailto:office@wisehabit.com" aria-label="Email" class="team-social-icon"><img src="../img/Mail%20Icon%20-%20Hoover.svg" width="20" height="20" alt=""></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Open slot: specialist matched per project -->
-          <div class="about-team-card about-team-card--open">
-            <div class="about-team-photo">
-              <p>Plus a specialist matched to your project</p>
-            </div>
-            <div class="about-team-info">
-              <p class="about-team-name">+ Specialist</p>
-              <div class="about-team-divider"></div>
-              <p class="about-team-role">Brought in per project</p>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
