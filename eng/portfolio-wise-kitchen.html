@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wise Kitchen: Adaptive, rethought design · Wise Habit Agency</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    /* ── Portfolio case study - page-specific (template for all case studies).
+       Typography mirrors the Creative Talent profile pages. ── */
+
+    /* Header: breadcrumb, then photo LEFT / project info RIGHT */
+    .cs-head { padding: 32px 0 64px; }
+    .cs-breadcrumb {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 8px 16px; font-size: 15px; line-height: 1.4; margin-bottom: 40px;
+    }
+    .cs-breadcrumb a { text-underline-offset: 3px; transition: opacity 0.15s; }
+    .cs-breadcrumb a:hover { text-decoration: underline; }
+    .cs-breadcrumb__sep { display: inline-block; width: 72px; height: 1px; background: var(--black); }
+
+    .cs-head__grid { display: grid; grid-template-columns: 11fr 9fr; gap: 64px; align-items: stretch; }
+    .cs-head__photo { position: relative; min-height: 360px; /* stretches to the info column: bottom lines up with the button */ overflow: hidden; background: #e8e8e8; }
+    .cs-head__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cs-head__info { min-width: 0; }
+
+    .cs-title { font-size: clamp(40px, 4.4vw, 76px); letter-spacing: -1px; line-height: 1.05; margin-bottom: 0; }
+    .cs-subtitle, .cs-client, .cs-intro, .cs-details { font-size: 17px; font-weight: 350; line-height: 1.75; }
+    .cs-subtitle { margin-top: 16px; }
+    .cs-intro { margin-top: 20px; }
+    .cs-details { margin-top: 32px; border-top: 1px solid var(--black); }
+    .cs-details__row { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 10px 0; line-height: 1.5; }
+    .cs-details { padding-top: 12px; }
+    .cs-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .cs-head .btn, .cs-end .btn { border-radius: 0; }
+
+    /* Content sections - full-width title rule, like the talent pages */
+    .cs-section { padding: 0 0 64px; }
+    .cs-section .section-title { padding-bottom: 16px; border-bottom: 1px solid var(--black); margin-bottom: 24px; }
+
+    .cs-text-cols { max-width: 980px; }
+    .cs-text-cols .body-text { font-size: 17px; line-height: 1.75; orphans: 3; widows: 3; }
+    .cs-text-cols .body-text:last-child { margin-bottom: 0; }
+
+    .cs-scope { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; font-size: 17px; font-weight: 350; line-height: 1.5; }
+    .cs-scope li, .cs-product__specs li { position: relative; padding: 4px 0 4px 18px; }
+    .cs-scope li::before, .cs-product__specs li::before { content: '•'; position: absolute; left: 2px; top: 4px; }
+    .cs-product__specs { padding-top: 8px; }
+    .cs-award:last-child { border-bottom: 0; }
+
+    /* Product line-up - 3 columns */
+    .cs-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 32px; }
+    .cs-product { min-width: 0; }
+    .cs-product__media { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #e8e8e8; margin-bottom: 18px; }
+    .cs-product__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cs-product__name { font-size: clamp(24px, 2vw, 30px); font-weight: 350; line-height: 1.2; letter-spacing: -0.3px; }
+    .cs-product__specs { list-style: none; font-size: 16px; line-height: 1.5; margin-top: 12px; border-top: 1px solid var(--black); }
+
+    /* Awards - same two-column rows as Publications & Press */
+    .cs-awards { list-style: none; display: flex; flex-direction: column; }
+    .cs-award { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 24px; align-items: baseline; font-size: 17px; line-height: 1.5; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.18); }
+
+    /* Closing: CTA + next project, full-width rules */
+    .cs-end { padding-bottom: 88px; }
+    .cs-cta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+      padding: 28px 0 0;
+    }
+    .cs-cta__text { font-size: clamp(24px, 2vw, 30px); font-weight: 350; line-height: 1.2; letter-spacing: -0.3px; }
+    .cs-next { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-top: 24px; font-size: 17px; }
+    .cs-next a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: opacity 0.15s; }
+    .cs-next a:hover { opacity: 0.55; }
+
+    .cs-intro, .cs-text-cols .body-text { text-align: justify; text-justify: inter-word; }
+
+
+    /* Lists with dots (USPs share the Scope style) */
+    .cs-usps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; font-size: 17px; font-weight: 350; line-height: 1.5; }
+    .cs-usps li { position: relative; padding: 4px 0 4px 18px; }
+    .cs-usps li::before { content: '•'; position: absolute; left: 2px; top: 4px; }
+    .cs-text-cols + .cs-usps { margin-top: 28px; }
+
+    /* Story with a photo on the right */
+    .cs-story-media { display: grid; grid-template-columns: 3fr 2fr; gap: 64px; align-items: start; }
+    .cs-story-media .cs-text-cols { max-width: none; }
+    .cs-story-media__img { width: 100%; height: auto; display: block; }
+
+    /* Gallery row - photos share one height, width follows each photo's ratio */
+    .cs-gallery { display: flex; gap: 12px; }
+    .cs-gallery__item { flex: var(--r) 1 0; min-width: 0; }
+    .cs-gallery__media { position: relative; aspect-ratio: var(--ar); overflow: hidden; background: #e8e8e8; }
+    .cs-gallery__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cs-gallery__caption { font-size: 17px; font-weight: 350; margin-top: 12px; }
+    .cs-gallery--fixed .cs-gallery__item { flex: none; }
+    .cs-gallery--fixed .cs-gallery__media { height: clamp(320px, 30vw, 520px); }
+    .cs-gallery + .cs-gallery { margin-top: 12px; }
+    .cs-text-cols + .cs-gallery, .cs-usps + .cs-gallery { margin-top: 40px; }
+
+    @media (max-width: 1100px) {
+      .cs-head__grid { gap: 40px; }
+      .cs-scope { column-gap: 40px; }
+    }
+    @media (max-width: 900px) {
+      .cs-head { padding: 20px 0 56px; }
+      .cs-breadcrumb { margin-bottom: 20px; font-size: 14px; gap: 6px 10px; }
+      .cs-breadcrumb__sep { width: 28px; }
+      .cs-head__grid { grid-template-columns: 1fr; gap: 40px; }
+      .cs-head__photo { margin: 0 calc(-1 * var(--pad-h)); min-height: 0; aspect-ratio: 3 / 2; }
+      .cs-section { padding-bottom: 56px; }
+      .cs-section .section-title { padding-bottom: 16px; margin-bottom: 28px; }
+      .cs-scope { grid-template-columns: 1fr; }
+      .cs-usps { grid-template-columns: 1fr; }
+      .cs-story-media { grid-template-columns: 1fr; gap: 32px; }
+      .cs-gallery { flex-direction: column; gap: 24px; }
+      .cs-gallery__item { flex: none; }
+      .cs-gallery--fixed .cs-gallery__media { height: auto; }
+
+      .cs-details__row { grid-template-columns: 110px 1fr; }
+      .cs-products { grid-template-columns: 1fr; gap: 48px; }
+      .cs-award { grid-template-columns: 1fr; gap: 2px; }
+    }
+    @media (max-width: 600px) {
+      .cs-breadcrumb__sep--last, .cs-breadcrumb [aria-current] { display: none; }
+      .cs-intro, .cs-text-cols .body-text { -webkit-hyphens: auto; hyphens: auto; }
+      .cs-next { flex-direction: column; gap: 12px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <meta name="description" content="Wise Kitchen case study by Wise Habit Agency: mobile, modular kitchen units made of recycled Valchromat®. Research, industrial and CMF design, prototyping and R&amp;D. iF Design Award 2024." />
+  <link rel="canonical" href="https://agency.wisehabit.com/portfolio-wise-kitchen" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Wise Habit Agency for the Future" />
+  <meta property="og:title" content="Wise Kitchen: Adaptive, rethought design · Wise Habit Agency" />
+  <meta property="og:description" content="Wise Kitchen case study by Wise Habit Agency: mobile, modular kitchen units made of recycled Valchromat®. Research, industrial and CMF design, prototyping and R&amp;D. iF Design Award 2024." />
+  <meta property="og:url" content="https://agency.wisehabit.com/portfolio-wise-kitchen" />
+  <meta property="og:image" content="https://agency.wisehabit.com/img/cs-wise-kitchen-hero.webp" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Wise Kitchen",
+  "headline": "Wise Kitchen: Adaptive, rethought design",
+  "description": "Wise Kitchen case study by Wise Habit Agency: mobile, modular kitchen units made of recycled Valchromat®. Research, industrial and CMF design, prototyping and R&D. iF Design Award 2024.",
+  "url": "https://agency.wisehabit.com/portfolio-wise-kitchen",
+  "image": "https://agency.wisehabit.com/img/cs-wise-kitchen-hero.webp",
+  "creator": {
+    "@type": "Organization",
+    "name": "Wise Habit Agency for the Future",
+    "url": "https://agency.wisehabit.com"
+  },
+  "award": [
+    "2024 · iF Design Award Winner"
+  ]
+}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5RC3VN9XZ7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5RC3VN9XZ7');
+  </script>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <div class="nav__logo">
+        <a class="nav__logo-agency" href="index.html"><img src="../img/logo_5_small.svg" alt="Agency for the Future" /></a>
+        <a class="nav__logo-wh" href="https://wisehabit.com" target="_blank"><img src="../img/WH_head.svg" alt="wisehabit.com" /></a>
+      </div>
+            <ul class="nav__links">
+        <li class="nav__dropdown"><span>about</span>
+          <div class="nav__dropdown-menu">
+            <a href="about.html">about us</a>
+            <a href="about.html#team">team</a>
+            <a href="about.html#awards">awards</a>
+            <a href="about.html#clients">clients</a>
+            <a href="about.html#media">media</a>
+            <a href="sustainability.html">sustainability</a>
+            <a href="https://wisehabit.com/blog-eng.phtml" target="_blank" style="display:none">news</a>
+          </div>
+        </li>
+        <li class="nav__dropdown"><span>services</span>
+          <div class="nav__dropdown-menu">
+            <a href="design.html">design</a>
+            <a href="rd.html">R&amp;D</a>
+            <a href="product-strategy.html" style="display:none">product strategy</a>
+            <a href="branding-ip.html" style="display:none">branding &amp; IP</a>
+          </div>
+        </li>
+        <li><a href="creative-talents.html">creative talents</a></li>
+        <li><a href="library.html">library</a></li>
+        <li class="nav__dropdown"><span>exhibitions &amp; conferences</span>
+          <div class="nav__dropdown-menu">
+            <a href="power-of-three.html">Ethical Design Exhibition</a>
+            <a href="design-business-conference.html" style="display:none">design business conference</a>
+            <a href="conference-lust-for-life.html">Lust for Life Lust for Business</a>
+            <a href="archive.html" style="display:none">Conferences We Participated In</a>
+          </div>
+        </li>
+        <li><a href="archisnob.html">archisnob</a></li>
+        <li><a href="contact.html">contact</a></li>
+        <li style="display:none"><a href="https://b2b.wisehabit.com/" target="_blank">B2B</a></li>
+      </ul>
+      <div class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <div class="nav__mobile" id="mobileNav">
+    <ul class="nav__mobile-links">
+      <li><span>about</span>
+        <ul class="nav__mobile-sub">
+          <li><a href="about.html">about us</a></li>
+          <li><a href="about.html#team">team</a></li>
+          <li><a href="creative-talents.html">creative talents</a></li>
+          <li><a href="about.html#awards">awards</a></li>
+          <li><a href="about.html#clients">clients</a></li>
+          <li><a href="about.html#media">media</a></li>
+          <li><a href="sustainability.html">sustainability</a></li>
+          <li style="display:none"><a href="https://wisehabit.com/blog-eng.phtml" target="_blank">news</a></li>
+        </ul>
+      </li>
+      <li><span>services</span>
+        <ul class="nav__mobile-sub">
+          <li><a href="design.html">design</a></li>
+          <li><a href="rd.html">R&amp;D</a></li>
+          <li style="display:none"><a href="product-strategy.html">product strategy</a></li>
+          <li style="display:none"><a href="branding-ip.html">branding &amp; IP</a></li>
+        </ul>
+      </li>
+      <li><a href="creative-talents.html">creative talents</a></li>
+      <li><a href="library.html">library</a></li>
+      <li><span>exhibitions &amp; conferences</span>
+        <ul class="nav__mobile-sub">
+          <li><a href="power-of-three.html">Ethical Design Exhibition</a></li>
+          <li><a href="design-business-conference.html" style="display:none">design business conference</a>
+            <a href="conference-lust-for-life.html">Lust for Life Lust for Business</a></li>
+          <li style="display:none"><a href="archive.html">Conferences We Participated In</a></li>
+        </ul>
+      </li>
+      <li><a href="archisnob.html">archisnob</a></li>
+      <li><a href="contact.html">contact</a></li>
+      <li style="display:none"><a href="https://b2b.wisehabit.com/" target="_blank">B2B</a></li>
+    </ul>
+  </div>
+
+  <div class="color-strip-wrapper">
+    <div class="color-strip" id="colorStrip"></div>
+  </div>
+
+  <main class="page-content">
+
+    <!-- ══ CASE STUDY HEADER - photo left, info right ══ -->
+    <section class="cs-head">
+      <div class="inner">
+
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Wise Habit Agency</a>
+          <span class="cs-breadcrumb__sep" aria-hidden="true"></span>
+          <a href="design.html#portfolio">Our Design Portfolio</a>
+          <span class="cs-breadcrumb__sep cs-breadcrumb__sep--last" aria-hidden="true"></span>
+          <span aria-current="page">Wise Kitchen</span>
+        </nav>
+
+        <div class="cs-head__grid">
+
+          <div class="cs-head__photo">
+            <img src="../img/cs-wise-kitchen-hero.webp" alt="Wise Kitchen mobile modules in a concrete interior" width="1290" height="801" fetchpriority="high" />
+          </div>
+
+          <div class="cs-head__info">
+            <h1 class="section-title cs-title">Wise Kitchen</h1>
+            <p class="cs-subtitle">Adaptive, rethought design</p>
+
+            <p class="cs-intro">Adaptive and mobile, free-standing kitchen units designed in the spirit of rethink, reduce, recycle. Wise Kitchen redefines the traditional kitchen, transforming it into a flexible, movable architecture.</p>
+
+            <dl class="cs-details">
+              <div class="cs-details__row"><dt>Client</dt><dd>Wise Habit</dd></div>
+              <div class="cs-details__row"><dt>Category</dt><dd>Modular kitchen furniture</dd></div>
+              <div class="cs-details__row"><dt>Material</dt><dd>Valchromat®, recycled wood-fibre material</dd></div>
+              <div class="cs-details__row"><dt>Recognition</dt><dd>iF Design Award 2024</dd></div>
+            </dl>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="story">
+      <div class="inner">
+        <h2 class="section-title">Story &amp; Business Goals</h2>
+        <div class="cs-text-cols"><p class="body-text">Wise Kitchen is a redefinition of kitchen furniture: a collection of mobile modules, created in the spirit of “rethink | reduce | recycle” and made of environmentally friendly Valchromat®. It provides all the functionality needed in the kitchen, from cooking to serving or washing up, hiding all the necessary equipment and kitchen clutter inside. The flat-pack solution allows for easy transportation.</p></div>
+      </div>
+    </section>
+    <section class="cs-section" id="usp">
+      <div class="inner">
+        <h2 class="section-title">Unique Selling Points</h2>
+        <ul class="cs-usps">
+          <li>The kitchen is part of a mobile arrangement, not fixed to the wall and floor</li>
+          <li>Fits into any place: the living room or office space</li>
+          <li>Made of environmentally friendly recycled material Valchromat®</li>
+          <li>Modules are designed with spaces for the user to manage the kitchen appliances</li>
+          <li>Can be easily assembled and disassembled, as well as packed and transported, making it easy to sell and reuse</li>
+        </ul>
+      </div>
+    </section>
+    <section class="cs-section" id="scope">
+      <div class="inner">
+        <h2 class="section-title">Scope</h2>
+        <ul class="cs-scope">
+          <li>Research including market environment and user research</li>
+          <li>Product vision and story</li>
+          <li>Industrial design and CMF design (colour, material, finish)</li>
+          <li>R&amp;D with manufacturer</li>
+          <li>Mid-fi and hi-fi prototyping</li>
+          <li>Marketing assets and photoshoot</li>
+        </ul>
+      </div>
+    </section>
+    <section class="cs-section" id="awards">
+      <div class="inner">
+        <h2 class="section-title">Awards &amp; Recognition</h2>
+        <ul class="cs-awards">
+          <li class="cs-award"><span>2024 · iF Design Award</span><span>Winner</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══ CTA + NEXT PROJECT ══ -->
+    <section class="cs-end">
+      <div class="inner">
+        <div class="cs-cta">
+          <p class="cs-cta__text">Want to discuss a project?</p>
+          <a href="#contact" class="btn btn--filled js-scroll-contact">Let’s talk <svg class="icon-arr" width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5H11.5M7.5 2.5L11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <nav class="cs-next" aria-label="More projects">
+          <a href="design.html#portfolio">← All projects</a>
+          <a href="portfolio-aqua-brew.html">Next project: Wise Habit Aqua Brew →</a>
+        </nav>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- ══ CONTACT + FOOTER ══ -->
+  <div class="collab-footer" id="contact">
+    <div class="collab-footer__inner">
+
+      <h2 class="collab-footer__title">Let's collaborate</h2>
+      <p class="collab-footer__sub">Partner with us to form better future together</p>
+
+      <!-- Two-column: LEFT = form + nav + social | RIGHT = contact + logo (bottom-aligned) -->
+      <div class="collab-two-col">
+
+        <!-- LEFT: form, then nav links, then social icons -->
+        <div class="collab-left-col">
+          <form class="contact-form" action="https://formspree.io/f/mnjyvvgb" method="POST">
+            <div>
+              <p class="form-chips-label">What services do you need?</p>
+              <div class="service-chips">
+                <label class="service-chip"><input type="checkbox" name="service[]" value="Design" /> Design</label>
+                <label class="service-chip"><input type="checkbox" name="service[]" value="Product Strategy" /> Product Strategy</label>
+                <label class="service-chip"><input type="checkbox" name="service[]" value="Branding &amp; IP" /> Branding &amp; IP</label>
+                <label class="service-chip"><input type="checkbox" name="service[]" value="ArchiSnob" /> ArchiSnob</label>
+                <label class="service-chip"><input type="checkbox" name="service[]" value="Other" /> Other</label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <input type="text" name="name" placeholder="Your name*" required />
+              </div>
+              <div class="form-field">
+                <input type="text" name="company" placeholder="Name of the company" />
+              </div>
+            </div>
+            <div class="form-field">
+              <input type="email" name="email" placeholder="E-mail*" required />
+            </div>
+            <div class="form-field">
+              <textarea name="message" placeholder="Write your inquiry" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--filled form-submit">send us the message →</button>
+            <p class="form-disclaimer">We will reply as soon as possible. Data is processed in accordance with the <a href="#">privacy policy</a>. By submitting data, you accept privacy policy.</p>
+          </form>
+
+          <div class="collab-footer-nav">
+            <div class="footer-nav-cols">
+              <div class="footer-nav-col">
+                <a href="about.html">About</a>
+                <a href="design.html">Design</a>
+                <a href="product-strategy.html">Product Strategy</a>
+                <a href="branding-ip.html">Branding &amp; IP</a>
+                <a href="archisnob.html">ArchiSnob</a>
+              </div>
+              <div class="footer-nav-col">
+                <a href="library.html">Library</a>
+                <a href="sustainability.html">Sustainability</a>
+                <a href="design-business-conference.html" style="display:none">Design Business Conference</a>
+                <a href="conference-lust-for-life.html">Lust for Life Lust for Business</a>
+                <a href="contact.html">Contact</a>
+                <a href="rd.html">R&amp;D</a>
+              </div>
+            </div>
+            <div class="footer-social footer-social--icons">
+              <a href="https://www.linkedin.com/company/wise-habit/" target="_blank" aria-label="LinkedIn"><img src="../img/LinkedIn%20Icon%20-%20Hoover.svg" width="20" height="20" alt="" /></a>
+              <a href="https://www.instagram.com/wise.habit/" target="_blank" aria-label="Instagram"><img src="../img/Instagram%20Icon%20-%20Hoover.svg" width="20" height="20" alt="" /></a>
+              <a href="mailto:office@wisehabit.com" aria-label="Email"><img src="../img/Mail%20Icon%20-%20Hoover.svg" width="20" height="20" alt="" /></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: contact info + logo, bottom-aligned to social icons level -->
+        <div class="collab-right-col">
+          <div class="collab-contact-info">
+            <a href="mailto:office@wisehabit.com">office@wisehabit.com</a>
+            <a href="tel:+48608561173">+48 608 561 173</a>
+            <span>Warsaw, Poland</span>
+          </div>
+          <a href="https://wisehabit.com" target="_blank" class="collab-footer-logo">
+            <img src="../img/WH_head.svg" alt="Wise Habit" />
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+  /* ── COLOR STRIP ── */
+  const COLORS = [
+    {c:'#00003C',w:25},{c:'#000080',w:70},{c:'#0000A4',w:35},{c:'#58071D',w:55},{c:'#DE999F',w:45},{c:'#36803E',w:28},{c:'#0000D3',w:22},{c:'#FF670D',w:12},
+    {c:'#58071D',w:95},{c:'#000000',w:65},{c:'#C2D0D3',w:85},{c:'#8DA6B1',w:28},{c:'#5B7D93',w:35},{c:'#DE999F',w:28},
+    {c:'#0F130F',w:38},{c:'#183518',w:38},{c:'#BFD8D3',w:60},{c:'#4B1672',w:35},{c:'#010052',w:22},{c:'#4B1672',w:28},{c:'#43866B',w:30},{c:'#DE999F',w:55},{c:'#9AE00D',w:18},{c:'#4B1672',w:32},{c:'#BFD8D3',w:45}
+  ];
+  const SPEED = 0.12;
+  const strip = document.getElementById('colorStrip');
+  let CYCLE_W = 0;
+  function buildStrip(colors) {
+    strip.innerHTML = '';
+    CYCLE_W = colors.reduce((s, x) => s + x.w, 0);
+    const reps = Math.ceil((window.innerWidth * 3) / CYCLE_W) + 2;
+    for (let r = 0; r < reps; r++) {
+      colors.forEach(x => {
+        const s = document.createElement('div');
+        s.className = 'color-strip__seg';
+        s.style.cssText = `width:${x.w}px;background:${x.c}`;
+        strip.appendChild(s);
+      });
+    }
+  }
+  buildStrip(COLORS);
+  window.addEventListener('resize', () => buildStrip(COLORS));
+  window.addEventListener('scroll', () => {
+    strip.style.transform = `translateX(${-(window.scrollY * SPEED) % CYCLE_W}px)`;
+  }, { passive: true });
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileNav.classList.toggle('open'); });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hamburger.classList.remove('open'); mobileNav.classList.remove('open'); }));
+  </script>
+  <script src="../js/chat-widget.js" defer></script>
+<script>
+/* "Get in touch" -> footer contact form on this page.
+   Handled in JS because at /creative-talents/lukasz-klimek the <base href="/"> would turn "#contact" into the homepage. */
+document.querySelectorAll('.js-scroll-contact').forEach(a => a.addEventListener('click', e => {
+  const target = document.getElementById('contact');
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+</script>
+</body>
+</html>

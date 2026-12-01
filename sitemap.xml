@@ -42,6 +42,36 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://agency.wisehabit.com/portfolio-mudita-moment</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://agency.wisehabit.com/portfolio-wise-kitchen</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://agency.wisehabit.com/portfolio-aqua-brew</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://agency.wisehabit.com/portfolio-wise-tableware</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://agency.wisehabit.com/portfolio-meditation-pillows</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://agency.wisehabit.com/portfolio-nki-technologies</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://agency.wisehabit.com/product-strategy</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
