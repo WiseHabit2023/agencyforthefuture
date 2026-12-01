@@ -298,6 +298,46 @@
       .talent-services--spread > .talent-service { width: auto; }
     }
     @media (max-width: 600px) { .talent-services { grid-template-columns: 1fr; gap: 40px; } }
+      /* ── Services (from the pitch deck) ── */
+    .talent-services { list-style: none; display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 48px 32px; }
+    .talent-service { min-width: 0; }
+    .talent-service__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #e8e8e8; margin-bottom: 20px; }
+    .talent-service__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .talent-service__num { font-size: 17px; font-weight: 350; line-height: 1.4; }
+    .talent-service__title { font-size: clamp(22px, 1.7vw, 26px); font-weight: 350; line-height: 1.2; letter-spacing: -0.3px; margin-top: 4px; }
+    .talent-service__text { font-size: 16px; line-height: 1.7; margin-top: 14px; }
+    .talent-service__list { list-style: none; font-size: 16px; line-height: 1.5; margin-top: 14px; }
+    .talent-service__list li { position: relative; padding: 3px 0 3px 18px; }
+    .talent-service__list li::before { content: '•'; position: absolute; left: 2px; top: 3px; }
+    /* fewer than 4 services: card-sized, spread edge to edge */
+    .talent-services--spread { display: flex; justify-content: space-between; }
+    .talent-services--spread > .talent-service { width: calc((100% - 96px) / 4); }
+    @media (max-width: 1100px) {
+      .talent-services { grid-template-columns: repeat(2, 1fr); }
+      .talent-services--spread { display: grid; }
+      .talent-services--spread > .talent-service { width: auto; }
+    }
+    @media (max-width: 600px) { .talent-services { grid-template-columns: 1fr; gap: 40px; } }
+      /* ── Services (from the pitch deck) ── */
+    .talent-services { list-style: none; display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 48px 32px; }
+    .talent-service { min-width: 0; }
+    .talent-service__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #e8e8e8; margin-bottom: 20px; }
+    .talent-service__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .talent-service__num { font-size: 17px; font-weight: 350; line-height: 1.4; }
+    .talent-service__title { font-size: clamp(22px, 1.7vw, 26px); font-weight: 350; line-height: 1.2; letter-spacing: -0.3px; margin-top: 4px; }
+    .talent-service__text { font-size: 16px; line-height: 1.7; margin-top: 14px; }
+    .talent-service__list { list-style: none; font-size: 16px; line-height: 1.5; margin-top: 14px; }
+    .talent-service__list li { position: relative; padding: 3px 0 3px 18px; }
+    .talent-service__list li::before { content: '•'; position: absolute; left: 2px; top: 3px; }
+    /* fewer than 4 services: card-sized, spread edge to edge */
+    .talent-services--spread { display: flex; justify-content: space-between; }
+    .talent-services--spread > .talent-service { width: calc((100% - 96px) / 4); }
+    @media (max-width: 1100px) {
+      .talent-services { grid-template-columns: repeat(2, 1fr); }
+      .talent-services--spread { display: grid; }
+      .talent-services--spread > .talent-service { width: auto; }
+    }
+    @media (max-width: 600px) { .talent-services { grid-template-columns: 1fr; gap: 40px; } }
   </style>
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
   <meta name="description" content="Aleksandra Godlewska, designer and artist in art direction and creative placemaking. Public sculptures, murals and site-specific installations for cities, real estate, brands and culture." />
@@ -498,25 +538,25 @@
         <h2 class="section-title">Services</h2>
         <ul class="talent-services" style="--cols:4">
           <li class="talent-service">
-            <div class="talent-service__media"><img src="../img/ct-godlewska-service-1.webp" alt="Sculptures by Aleksandra Godlewska in a residential garden" loading="lazy" /></div>
+            <div class="talent-service__media"><img src="../img/ct-godlewska-service-1-hq.webp" alt="Sculptures by Aleksandra Godlewska in a residential garden" loading="lazy" /></div>
             <p class="talent-service__num">01</p>
             <h3 class="talent-service__title">Public Art &amp; Art in Architecture</h3>
               <ul class="talent-service__list"><li>Interactive installations</li><li>Festival and event installations</li><li>Exhibitions and scenography</li><li>Temporary and site-specific environments</li><li>Spatial experiences</li></ul>
           </li>
           <li class="talent-service">
-            <div class="talent-service__media"><img src="../img/ct-godlewska-service-2.webp" alt="Nigdy nie pożałujesz mural, Gdańsk" loading="lazy" /></div>
+            <div class="talent-service__media"><img src="../img/ct-godlewska-service-2-hq.webp" alt="Nigdy nie pożałujesz mural, Gdańsk" loading="lazy" /></div>
             <p class="talent-service__num">02</p>
             <h3 class="talent-service__title">Spatial Identity &amp; Communication</h3>
               <ul class="talent-service__list"><li>Public art</li><li>Site-specific interventions</li><li>Urban play</li><li>Participatory placemaking</li><li>Murals and large-scale graphics</li></ul>
           </li>
           <li class="talent-service">
-            <div class="talent-service__media"><img src="../img/ct-godlewska-service-3.webp" alt="Chylonia towel on the grass" loading="lazy" /></div>
+            <div class="talent-service__media"><img src="../img/ct-godlewska-service-3-hq.webp" alt="Chylonia towel on the grass" loading="lazy" /></div>
             <p class="talent-service__num">03</p>
             <h3 class="talent-service__title">Space Experience</h3>
               <ul class="talent-service__list"><li>Experiential campaigns</li><li>Spatial brand activations</li><li>Artist × brand collaborations</li><li>Cultural partnerships and commissions</li><li>Brand environments and special objects</li></ul>
           </li>
           <li class="talent-service">
-            <div class="talent-service__media"><img src="../img/ct-godlewska-service-4.webp" alt="Aleksandra Godlewska in a fringe installation" loading="lazy" /></div>
+            <div class="talent-service__media"><img src="../img/ct-godlewska-service-4-hq.webp" alt="Aleksandra Godlewska in a fringe installation" loading="lazy" /></div>
             <p class="talent-service__num">04</p>
             <h3 class="talent-service__title">Creative Direction &amp; Placemaking</h3>
               <ul class="talent-service__list"><li>Concept development</li><li>Creative and art direction</li><li>Visual strategy</li><li>Campaign concepts</li><li>Branding and visual language</li></ul>
