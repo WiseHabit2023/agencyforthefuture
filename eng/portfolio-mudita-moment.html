@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mudita Moment: Design as a brand statement · Wise Habit Agency</title>
   <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/megamenu.css?v=1" />
   <style>
     /* ── Portfolio case study - page-specific (template for all case studies).
        Typography mirrors the Creative Talent profile pages. ── */
@@ -167,88 +168,70 @@
 </head>
 <body>
 
-  <nav class="nav">
+  <nav class="nav mm-nav" id="mmNav">
     <div class="nav__inner">
       <div class="nav__logo">
         <a class="nav__logo-agency" href="index.html"><img src="../img/logo_5_small.svg" alt="Agency for the Future" /></a>
         <a class="nav__logo-wh" href="https://wisehabit.com" target="_blank"><img src="../img/WH_head.svg" alt="wisehabit.com" /></a>
       </div>
-            <ul class="nav__links">
-        <li class="nav__dropdown"><span>about</span>
-          <div class="nav__dropdown-menu">
-            <a href="about.html">about us</a>
-            <a href="about.html#team">team</a>
-            <a href="about.html#awards">awards</a>
-            <a href="about.html#clients">clients</a>
-            <a href="about.html#media">media</a>
-            <a href="sustainability.html">sustainability</a>
-            <a href="https://wisehabit.com/blog-eng.phtml" target="_blank" style="display:none">news</a>
-          </div>
-        </li>
-        <li class="nav__dropdown"><span>services</span>
-          <div class="nav__dropdown-menu">
-            <a href="design.html">design</a>
-            <a href="rd.html">R&amp;D</a>
-            <a href="product-strategy.html" style="display:none">product strategy</a>
-            <a href="branding-ip.html" style="display:none">branding &amp; IP</a>
-          </div>
-        </li>
-        <li><a href="creative-talents.html">creative talents</a></li>
-        <li><a href="library.html">library</a></li>
-        <li class="nav__dropdown"><span>exhibitions &amp; conferences</span>
-          <div class="nav__dropdown-menu">
-            <a href="power-of-three.html">Ethical Design Exhibition</a>
-            <a href="design-business-conference.html" style="display:none">design business conference</a>
-            <a href="conference-lust-for-life.html">Lust for Life Lust for Business</a>
-            <a href="archive.html" style="display:none">Conferences We Participated In</a>
-          </div>
-        </li>
-        <li><a href="archisnob.html">archisnob</a></li>
-        <li><a href="contact.html">contact</a></li>
-        <li style="display:none"><a href="https://b2b.wisehabit.com/" target="_blank">B2B</a></li>
+      <ul class="mm-links">
+        <li data-col="about"><button type="button" aria-expanded="false" aria-controls="mmPanel">about</button></li>
+        <li data-col="services"><button type="button" aria-expanded="false" aria-controls="mmPanel">services</button></li>
+        <li data-col="library"><button type="button" aria-expanded="false" aria-controls="mmPanel">library</button></li>
+        <li data-col="talents"><button type="button" aria-expanded="false" aria-controls="mmPanel">creative talents</button></li>
+        <li data-col="exhibitions"><button type="button" aria-expanded="false" aria-controls="mmPanel">exhibitions &amp; conferences</button></li>
       </ul>
-      <div class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <button class="mm-burger" id="mmBurger" type="button" aria-label="Menu" aria-controls="mmPanel"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mm-panel" id="mmPanel">
+      <div class="mm-grid">
+        <div class="mm-col" data-col="about">
+          <div class="mm-swatch" data-pal="about" aria-hidden="true"></div>
+          <h3>About</h3>
+          <ul>
+            <li><a href="about.html">Our story</a></li>
+            <li><a href="about.html#team">Team</a></li>
+            <li><a href="about.html#clients">Clients</a></li>
+            <li><a href="about.html#awards">Awards</a></li>
+            <li><a href="about.html#media">Media</a></li>
+            <li><a href="sustainability.html">Sustainability</a></li>
+          </ul>
+        </div>
+        <div class="mm-col" data-col="services">
+          <div class="mm-swatch" data-pal="services" aria-hidden="true"></div>
+          <h3>Services</h3>
+          <ul>
+            <li><span>Strategy</span></li>
+            <li><a href="design.html">Design, R&amp;D &amp; Production</a></li>
+            <li><a href="rd.html">Production &amp; Product Sourcing</a></li>
+            <li><span>Sales &amp; Marketing</span></li>
+          </ul>
+        </div>
+        <a class="mm-col" data-col="library" href="library.html">
+          <div class="mm-swatch" data-pal="library" aria-hidden="true"></div>
+          <h3>Library</h3>
+          <p>Over 1000 sustainable material samples from 40+ European brands, in Warsaw and online.</p>
+        </a>
+        <a class="mm-col" data-col="talents" href="creative-talents.html">
+          <div class="mm-swatch" data-pal="talents" aria-hidden="true"></div>
+          <h3>Creative Talents</h3>
+          <p>Architects, curators, designers, photographers and artists we represent, matched to your project.</p>
+        </a>
+        <div class="mm-col" data-col="exhibitions">
+          <div class="mm-swatch" data-pal="exhibitions" aria-hidden="true"></div>
+          <h3>Exhibitions &amp; Conferences</h3>
+          <ul>
+            <li><a href="conference-lust-for-life.html">Lust for Life. Lust for Business.</a></li>
+            <li><a href="power-of-three.html">The Power of Three</a></li>
+            <li><a href="exhibitions.html#past-events">Past Events</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </nav>
-
-  <div class="nav__mobile" id="mobileNav">
-    <ul class="nav__mobile-links">
-      <li><span>about</span>
-        <ul class="nav__mobile-sub">
-          <li><a href="about.html">about us</a></li>
-          <li><a href="about.html#team">team</a></li>
-          <li><a href="creative-talents.html">creative talents</a></li>
-          <li><a href="about.html#awards">awards</a></li>
-          <li><a href="about.html#clients">clients</a></li>
-          <li><a href="about.html#media">media</a></li>
-          <li><a href="sustainability.html">sustainability</a></li>
-          <li style="display:none"><a href="https://wisehabit.com/blog-eng.phtml" target="_blank">news</a></li>
-        </ul>
-      </li>
-      <li><span>services</span>
-        <ul class="nav__mobile-sub">
-          <li><a href="design.html">design</a></li>
-          <li><a href="rd.html">R&amp;D</a></li>
-          <li style="display:none"><a href="product-strategy.html">product strategy</a></li>
-          <li style="display:none"><a href="branding-ip.html">branding &amp; IP</a></li>
-        </ul>
-      </li>
-      <li><a href="creative-talents.html">creative talents</a></li>
-      <li><a href="library.html">library</a></li>
-      <li><span>exhibitions &amp; conferences</span>
-        <ul class="nav__mobile-sub">
-          <li><a href="power-of-three.html">Ethical Design Exhibition</a></li>
-          <li><a href="design-business-conference.html" style="display:none">design business conference</a>
-            <a href="conference-lust-for-life.html">Lust for Life Lust for Business</a></li>
-          <li style="display:none"><a href="archive.html">Conferences We Participated In</a></li>
-        </ul>
-      </li>
-      <li><a href="archisnob.html">archisnob</a></li>
-      <li><a href="contact.html">contact</a></li>
-      <li style="display:none"><a href="https://b2b.wisehabit.com/" target="_blank">B2B</a></li>
-    </ul>
-  </div>
-
+  <div class="mm-scrim" id="mmScrim"></div>
+  <div id="hamburger" hidden></div>
+  <div id="mobileNav" hidden></div>
   <div class="color-strip-wrapper">
     <div class="color-strip" id="colorStrip"></div>
   </div>
@@ -509,5 +492,6 @@ document.querySelectorAll('.js-scroll-contact').forEach(a => a.addEventListener(
   target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }));
 </script>
+<script src="../js/megamenu.js?v=1" defer></script>
 </body>
 </html>

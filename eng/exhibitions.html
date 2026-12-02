@@ -3,15 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exhibitions - Wise Habit Agency for the Future</title>
+  <title>Exhibitions &amp; Conferences · Past Events · Wise Habit Agency</title>
   <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/megamenu.css?v=1" />
+  <style>
+    /* ═════════ EXHIBITIONS & CONFERENCES - makieta ═════════ */
+    .cs-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 15px; margin-bottom: 40px; }
+    .cs-breadcrumb__sep { display: inline-block; width: 72px; height: 1px; background: var(--black); }
+    .xc-head { padding: 32px 0 0; }
+    .xc-head + .agency-intro { padding-top: 72px; padding-bottom: 88px; }
+    .xc-head__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 48px; }
+    .xc-title { font-size: clamp(40px, 4.4vw, 76px); letter-spacing: -1px; line-height: 1.05; margin: 0; }
+    .xc-intro p { font-size: 17px; line-height: 1.75; }
+    .xc-intro p + p { margin-top: 16px; }
+    .xc-section { padding-bottom: 72px; }
+    .xc-section .section-title { padding-bottom: 16px; border-bottom: 1px solid var(--black); margin-bottom: 28px; }
+    .xc-section .pe-heading { border-bottom: 0; padding-bottom: 0; margin-bottom: 40px; }
+    .xc-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .xc-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .xc-pillars h3, .xc-series dt { font-size: clamp(22px, 1.8vw, 28px); font-weight: 350; letter-spacing: -0.3px; margin-bottom: 10px; }
+    .xc-pillars p, .xc-series dd { font-size: 17px; line-height: 1.65; }
+    .xc-series { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
+
+    .xc-hero { aspect-ratio: 7 / 4; overflow: hidden; background: #e6e6e6; }
+    .xc-intro a:not(.btn) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .xc-hero img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Past events: chronological, image cards, no rules between items */
+    .pe-count { font-size: 17px; margin-bottom: 20px; }
+    .pe-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 56px; }
+    .pe-filters button { font: inherit; font-size: 15px; padding: 6px 14px; border: 1px solid var(--black); background: none; cursor: pointer; }
+    .pe-filters button.on { background: var(--black); color: #fff; }
+    .pe-year { margin-bottom: 80px; }
+    .pe-year__label { font-size: clamp(32px, 3vw, 48px); font-weight: 300; letter-spacing: -0.5px; margin-bottom: 28px; }
+    .pe-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 32px; }
+    .pe-card__img { aspect-ratio: 1360 / 772; overflow: hidden; background: #e6e6e6; margin-bottom: 16px; }
+    .pe-card__img img { width: 100%; height: 100%; object-fit: cover; }
+    .pe-meta, .pe-place { font-size: 15px; line-height: 1.4; }
+    .pe-title { font-size: clamp(20px, 1.6vw, 24px); font-weight: 350; line-height: 1.25; letter-spacing: -0.2px; margin: 6px 0 4px; }
+    .pe-card { cursor: pointer; }
+    .pe-card:hover .pe-title, .pe-card:focus-visible .pe-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .pe-card__img img { transition: transform .35s ease; }
+    .pe-card:hover .pe-card__img img { transform: scale(1.03); }
+    .pe-ph { display: block; width: 100%; height: 100%; background: linear-gradient(90deg,#471B70 0 22%,#537E6D 22% 29%,#E59FA7 29% 73%,#A5E53E 73% 77%,#4E7E70 77% 80%,#451A6F 80% 82%,#C5D8D3 82%); }
+    /* mini page: a large overlay instead of a separate subpage */
+    .pe-modal { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.45); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 60px 24px; }
+    .pe-modal[hidden] { display: none; }
+    .pe-modal__box { position: relative; background: var(--bg); width: min(860px, 100%); }  /* image on top, text below */
+    .pe-modal__img { position: relative; aspect-ratio: 1360 / 772; background: #e6e6e6; overflow: hidden; }  /* same crop as the card */
+    .pe-modal__img img, .pe-modal__img .pe-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .pe-modal__body { padding: 32px 40px 40px; }
+    .pe-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 24px; }
+    .pe-gallery img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .pe-modal__title { font-size: clamp(26px, 2.4vw, 36px); font-weight: 300; letter-spacing: -0.4px; line-height: 1.15; margin: 8px 0 6px; }
+    .pe-modal__text { margin-top: 24px; }
+    .pe-modal__text p { font-size: 17px; line-height: 1.7; }
+    .pe-modal__text p + p { margin-top: 14px; }
+    .pe-link { display: inline-block; margin-top: 18px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .pe-link:hover { opacity: .55; }
+    .pe-modal__close { position: absolute; top: 16px; right: 20px; z-index: 1; background: var(--bg); padding: 6px 12px; border: 0; color: var(--black); font: inherit; font-size: 15px; cursor: pointer; }
+    .pe-modal__close:hover { opacity: .55; }
+    @media (max-width: 900px) { .pe-modal__body { padding: 24px; } .pe-gallery { grid-template-columns: repeat(2, 1fr); } }
+    .pe-year.is-empty { display: none; }
+    @media (max-width: 1100px) { .pe-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) {
+      .xc-head__grid { grid-template-columns: 1fr; gap: 20px; }
+      .pe-grid { grid-template-columns: 1fr; gap: 48px; }
+      .xc-pillars { grid-template-columns: 1fr; }
+    }
+    </style>
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
-  <meta name="description" content="Curated design exhibitions across Europe exploring sustainability, ethics and the future of materials." />
+  <meta name="description" content="Exhibitions, conferences and events by Wise Habit in Warsaw: Lust for Life. Lust for Business., The Power of Three, Designing for the Future debates, Design Café, Be Aware and Wise Movies. Over 50 past events since 2023." />
   <link rel="canonical" href="https://agency.wisehabit.com/exhibitions" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Wise Habit Agency for the Future" />
-  <meta property="og:title" content="Exhibitions - Wise Habit Agency for the Future" />
-  <meta property="og:description" content="Curated design exhibitions across Europe exploring sustainability, ethics and the future of materials." />
+  <meta property="og:title" content="Exhibitions &amp; Conferences · Past Events · Wise Habit Agency" />
+  <meta property="og:description" content="Exhibitions, conferences and events by Wise Habit in Warsaw: Lust for Life. Lust for Business., The Power of Three, Designing for the Future debates, Design Café, Be Aware and Wise Movies. Over 50 past events since 2023." />
   <meta property="og:url" content="https://agency.wisehabit.com/exhibitions" />
   <meta property="og:image" content="https://agency.wisehabit.com/img/og-image.jpg" />
   <!-- Google tag (gtag.js) -->
@@ -25,114 +92,522 @@
 </head>
 <body>
 
-  <nav class="nav">
+  <nav class="nav mm-nav" id="mmNav">
     <div class="nav__inner">
       <div class="nav__logo">
         <a class="nav__logo-agency" href="index.html"><img src="../img/logo_5_small.svg" alt="Agency for the Future" /></a>
         <a class="nav__logo-wh" href="https://wisehabit.com" target="_blank"><img src="../img/WH_head.svg" alt="wisehabit.com" /></a>
       </div>
-            <ul class="nav__links">
-        <li class="nav__dropdown"><span>about</span>
-          <div class="nav__dropdown-menu">
-            <a href="about.html">about us</a>
-            <a href="about.html#team">team</a>
-            <a href="about.html#awards">awards</a>
-            <a href="about.html#clients">clients</a>
-            <a href="about.html#media">media</a>
-            <a href="sustainability.html">sustainability</a>
-            <a href="https://wisehabit.com/blog-eng.phtml" target="_blank" style="display:none">news</a>
-          </div>
-        </li>
-        <li class="nav__dropdown"><span>services</span>
-          <div class="nav__dropdown-menu">
-            <a href="design.html">design</a>
-            <a href="rd.html">R&amp;D</a>
-            <a href="product-strategy.html" style="display:none">product strategy</a>
-            <a href="branding-ip.html" style="display:none">branding &amp; IP</a>
-          </div>
-        </li>
-        <li><a href="creative-talents.html">creative talents</a></li>
-        <li><a href="library.html">library</a></li>
-        <li class="nav__dropdown"><span>exhibitions &amp; conferences</span>
-          <div class="nav__dropdown-menu">
-            <a href="power-of-three.html">Ethical Design Exhibition</a>
-            <a href="design-business-conference.html" style="display:none">design business conference</a>
-            <a href="conference-lust-for-life.html">Lust for Life Lust for Business</a>
-            <a href="archive.html" style="display:none">Conferences We Participated In</a>
-          </div>
-        </li>
-        <li><a href="archisnob.html">archisnob</a></li>
-        <li><a href="contact.html">contact</a></li>
-        <li style="display:none"><a href="https://b2b.wisehabit.com/" target="_blank">B2B</a></li>
+      <ul class="mm-links">
+        <li data-col="about"><button type="button" aria-expanded="false" aria-controls="mmPanel">about</button></li>
+        <li data-col="services"><button type="button" aria-expanded="false" aria-controls="mmPanel">services</button></li>
+        <li data-col="library"><button type="button" aria-expanded="false" aria-controls="mmPanel">library</button></li>
+        <li data-col="talents"><button type="button" aria-expanded="false" aria-controls="mmPanel">creative talents</button></li>
+        <li data-col="exhibitions"><button type="button" aria-expanded="false" aria-controls="mmPanel">exhibitions &amp; conferences</button></li>
       </ul>
-      <div class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <button class="mm-burger" id="mmBurger" type="button" aria-label="Menu" aria-controls="mmPanel"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mm-panel" id="mmPanel">
+      <div class="mm-grid">
+        <div class="mm-col" data-col="about">
+          <div class="mm-swatch" data-pal="about" aria-hidden="true"></div>
+          <h3>About</h3>
+          <ul>
+            <li><a href="about.html">Our story</a></li>
+            <li><a href="about.html#team">Team</a></li>
+            <li><a href="about.html#clients">Clients</a></li>
+            <li><a href="about.html#awards">Awards</a></li>
+            <li><a href="about.html#media">Media</a></li>
+            <li><a href="sustainability.html">Sustainability</a></li>
+          </ul>
+        </div>
+        <div class="mm-col" data-col="services">
+          <div class="mm-swatch" data-pal="services" aria-hidden="true"></div>
+          <h3>Services</h3>
+          <ul>
+            <li><span>Strategy</span></li>
+            <li><a href="design.html">Design, R&amp;D &amp; Production</a></li>
+            <li><a href="rd.html">Production &amp; Product Sourcing</a></li>
+            <li><span>Sales &amp; Marketing</span></li>
+          </ul>
+        </div>
+        <a class="mm-col" data-col="library" href="library.html">
+          <div class="mm-swatch" data-pal="library" aria-hidden="true"></div>
+          <h3>Library</h3>
+          <p>Over 1000 sustainable material samples from 40+ European brands, in Warsaw and online.</p>
+        </a>
+        <a class="mm-col" data-col="talents" href="creative-talents.html">
+          <div class="mm-swatch" data-pal="talents" aria-hidden="true"></div>
+          <h3>Creative Talents</h3>
+          <p>Architects, curators, designers, photographers and artists we represent, matched to your project.</p>
+        </a>
+        <div class="mm-col" data-col="exhibitions">
+          <div class="mm-swatch" data-pal="exhibitions" aria-hidden="true"></div>
+          <h3>Exhibitions &amp; Conferences</h3>
+          <ul>
+            <li><a href="conference-lust-for-life.html">Lust for Life. Lust for Business.</a></li>
+            <li><a href="power-of-three.html">The Power of Three</a></li>
+            <li><a href="exhibitions.html#past-events">Past Events</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </nav>
-
-  <div class="nav__mobile" id="mobileNav">
-        <ul class="nav__mobile-links">
-      <li><span>about</span>
-        <ul class="nav__mobile-sub">
-          <li><a href="about.html">about us</a></li>
-          <li><a href="about.html#team">team</a></li>
-          <li><a href="about.html#awards">awards</a></li>
-          <li><a href="about.html#clients">clients</a></li>
-          <li><a href="about.html#media">media</a></li>
-          <li><a href="sustainability.html">sustainability</a></li>
-          <li style="display:none"><a href="https://wisehabit.com/blog-eng.phtml" target="_blank">news</a></li>
-        </ul>
-      </li>
-      <li><span>services</span>
-        <ul class="nav__mobile-sub">
-          <li><a href="design.html">design</a></li>
-          <li><a href="rd.html">R&amp;D</a></li>
-          <li style="display:none"><a href="product-strategy.html">product strategy</a></li>
-          <li style="display:none"><a href="branding-ip.html">branding &amp; IP</a></li>
-        </ul>
-      </li>
-      <li><a href="creative-talents.html">creative talents</a></li>
-      <li><a href="library.html">library</a></li>
-      <li><span>exhibitions &amp; conferences</span>
-        <ul class="nav__mobile-sub">
-          <li><a href="power-of-three.html">Ethical Design Exhibition</a></li>
-          <li><a href="design-business-conference.html" style="display:none">design business conference</a>
-            <a href="conference-lust-for-life.html">Lust for Life Lust for Business</a></li>
-          <li style="display:none"><a href="archive.html">Conferences We Participated In</a></li>
-        </ul>
-      </li>
-      <li><a href="archisnob.html">archisnob</a></li>
-      <li><a href="contact.html">contact</a></li>
-      <li style="display:none"><a href="https://b2b.wisehabit.com/" target="_blank">B2B</a></li>
-    </ul>
-      <li style="display:none"><a href="https://wisehabit.com/blog-eng.phtml" target="_blank">news</a></li>
-    </ul>
-  </div>
-
+  <div class="mm-scrim" id="mmScrim"></div>
+  <div id="hamburger" hidden></div>
+  <div id="mobileNav" hidden></div>
   <div class="color-strip-wrapper">
     <div class="color-strip" id="colorStrip"></div>
   </div>
 
   <main class="page-content">
 
-    <section class="hero">
-      <div class="hero__inner">
-        <p class="hero__tag">exhibitions</p>
-        <h1 class="hero__title">Curated exhibitions<br>across Europe</h1>
-        <div class="hero__ctas">
-          <a href="contact.html" class="btn btn--filled">get in touch <svg class="icon-arr" width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5H11.5M7.5 2.5L11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <section class="xc-head">
+      <div class="inner">
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Wise Habit Agency</a><span class="cs-breadcrumb__sep" aria-hidden="true"></span><span aria-current="page">Exhibitions &amp; Conferences</span>
+        </nav>
+        <h1 class="section-title xc-title">Exhibitions &amp; Conferences</h1>
+        <div class="xc-head__grid">
+          <div class="xc-intro">
+            <p>A platform for knowledge, inspiration and community, where people who share the same values meet to explore the questions that will shape a better future.</p>
+            <p>We believe design can change the world - and that change begins with ideas, and with people ready to share them. We bring together designers, architects, scientists, artists and business leaders around ethics in business, architecture and design, sustainability, wellbeing and the future of how we live and work.</p>
+            <div class="xc-cta">
+              <a href="#past-events" class="btn btn--outline">see past events <svg class="icon-arr" width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5H11.5M7.5 2.5L11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="#contact" class="btn btn--filled">let's talk <svg class="icon-arr" width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5H11.5M7.5 2.5L11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+          <div class="xc-hero"><img src="../img/events/events-hero.webp" alt="Guests at an event in the Wise Habit Concept Store, Warsaw" /></div>
         </div>
       </div>
     </section>
 
-    <section class="page-section">
-      <div class="inner">
-        <p class="section-eyebrow">coming soon</p>
-        <h2 class="section-title">This page is under construction</h2>
-        <p class="body-text">We are working on this page. Check back soon.</p>
+    <section class="agency-intro">
+      <div class="agency-intro__top">
+        <p class="agency-intro__eyebrow">knowledge &amp; community</p>
+        <h2 class="agency-intro__title">We create events to provoke thought, spark dialogue and inspire meaningful change</h2>
+      </div>
+      <div class="agency-intro__cards">
+        <div class="intro-card">
+          <h3 class="intro-card__title">Exhibitions</h3>
+          <p class="intro-card__text">We use art, design and architecture as tools for reflection - inspiring on an intellectual level, not only an aesthetic one.</p>
+        </div>
+        <div class="intro-card">
+          <h3 class="intro-card__title">Conferences</h3>
+          <p class="intro-card__text">We bring experts, business and creatives to one table to name key challenges and design answers together.</p>
+        </div>
+        <div class="intro-card">
+          <h3 class="intro-card__title">Events</h3>
+          <p class="intro-card__text">We create moments for slowing down, looking inward and seeing the world from a new perspective - together.</p>
+        </div>
       </div>
     </section>
 
-  </main>
+    <section class="xc-section" id="past-events">
+      <div class="inner">
+        <h2 class="section-title pe-heading">Past Events</h2>
+      <div class="pe-year">
+        <h3 class="pe-year__label">2026</h3>
+        <ul class="pe-grid">
+        <li class="pe-card" data-series="conf" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/lfl-konf-01.webp" alt="Lust for Life. Lust for Business." loading="lazy" /></div>
+          <p class="pe-meta">29 Sep 2026 · Conference</p>
+          <h4 class="pe-title">Lust for Life. Lust for Business.</h4>
+          <p class="pe-place">SARP Headquarters, Foksal, Warsaw</p>
+          <div class="pe-detail" hidden><p>The first joint conference by ArchiSnob and Wise Habit, held at the SARP headquarters on Foksal Street - about the space between need and desire, taste and business. 250 architects, designers, manufacturers, brands and developers sat at shared tables instead of rows, for one day and two blocks in the same room. Block I, “The Business of Desire”, asked why some objects become objects of desire - from the science of buying and B Corp strategy to responsible production. Block II, “Architecture, Taste &amp; Power”, asked who teaches us what to like - from the language of form and the politics of aesthetics to the role of AI in building taste. In the evening, more than 400 guests joined the premiere of ArchiSnob’s “TASTE” issue, the opening of Łukasz Klimek’s exhibition “The Real Ones” and a concert by Tymek.</p><p class="pe-people"><strong>Speakers:</strong> Phil Barden, Michał Kiciński (CD Projekt), Fernando Menis, Deadline Architects (Britta Jürgens &amp; Matthew Griffin), David Basulto (ArchDaily), Didier Fiúza Faustino, Wojciech Bagiński, Dr Karolina Janczy, Oskar Markiewicz, Bartłomiej Spasowski; hosts: Marcin Szczelina, Marcelina Plichta-Wabnik</p><div class="pe-gallery"><img src="../img/lfl-konf-02.webp" alt="Lust for Life. Lust for Business." loading="lazy" /><img src="../img/lfl-konf-03.webp" alt="Lust for Life. Lust for Business." loading="lazy" /><img src="../img/lfl-konf-04.webp" alt="Lust for Life. Lust for Business." loading="lazy" /><img src="../img/lfl-konf-05.webp" alt="Lust for Life. Lust for Business." loading="lazy" /><img src="../img/lfl-konf-06.webp" alt="Lust for Life. Lust for Business." loading="lazy" /><img src="../img/lfl-konf-07.webp" alt="Lust for Life. Lust for Business." loading="lazy" /><img src="../img/lfl-koncert-01.webp" alt="Lust for Life. Lust for Business." loading="lazy" /><img src="../img/lfl-koncert-03.webp" alt="Lust for Life. Lust for Business." loading="lazy" /></div><a class="pe-link" href="../eng/conference-lust-for-life.html">See the conference</a></div>
+        </li>
+        <li class="pe-card" data-series="exhib" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2026-05-27-reflection-the-power-of-three.webp" alt="Reflection. The Power of Three" loading="lazy" /></div>
+          <p class="pe-meta">27-28 May 2026 · Exhibition</p>
+          <h4 class="pe-title">Reflection. The Power of Three</h4>
+          <p class="pe-place">ARCHITECT@WORK Warsaw, EXPO XXI</p>
+          <div class="pe-detail" hidden><p>Our multidisciplinary exhibition at ARCHITECT@WORK Warsaw, built around three axes - Sustainability, Ethical Design and Crisis. Through image, sound and material it presented projects, ideas and innovative materials shaping the built environment, and the tensions between technology, nature and social responsibility. The fair was open by invitation to architects, interior designers and specifiers.</p><a class="pe-link" href="../eng/power-of-three.html">See the exhibition</a></div>
+        </li>
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/our_team_index.webp" alt="Wise Habit at the Neuro Design Forum" loading="lazy" /></div>
+          <p class="pe-meta">20 Mar 2026 · Wise Habit Talks</p>
+          <h4 class="pe-title">Wise Habit at the Neuro Design Forum</h4>
+          <p class="pe-place">National Library of Poland, Warsaw</p>
+          <div class="pe-detail" hidden><p>Our CEO Marcelina Plichta-Wabnik spoke at the Neuro Design Forum, organised by the Polish Association of Neuroarchitecture at the National Library of Poland. Her talk, “Ethical Design. A Tool for Behaviour Change Shaping Consumer Habits”, showed how thoughtfully designed products can influence behaviour and support healthier, more conscious everyday choices.</p><p class="pe-people"><strong>Speakers:</strong> Marcelina Plichta-Wabnik</p></div>
+        </li>
+        </ul>
+      </div>
+      <div class="pe-year">
+        <h3 class="pe-year__label">2025</h3>
+        <ul class="pe-grid">
+        <li class="pe-card" data-series="dftf" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-10-22-future-of-community.webp" alt="Future of Community" loading="lazy" /></div>
+          <p class="pe-meta">22 Oct 2025 · Designing for the Future</p>
+          <h4 class="pe-title">Future of Community</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>In a world of digital connections, what makes a real community? We talked about the role of physical spaces in building genuine bonds, digital minimalism and keeping a balance between online and offline life. Part of “Designing for the Future”, our debate series on how we will live, work and relate to technology, held under the patronage of the Polish Creative Industries Development Center.</p></div>
+        </li>
+        <li class="pe-card" data-series="dftf" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-09-17-future-of-leisure.webp" alt="Future of Leisure" loading="lazy" /></div>
+          <p class="pe-meta">17 Sep 2025 · Designing for the Future</p>
+          <h4 class="pe-title">Future of Leisure</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>As life speeds up, we need rest that truly restores - us and the planet. The debate covered post-tourism, the idea of radical rest and new hybrid spaces for meeting people, and how to balance the need for leisure with environmental responsibility. Part of “Designing for the Future”, our debate series on how we will live, work and relate to technology, held under the patronage of the Polish Creative Industries Development Center.</p></div>
+        </li>
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-09-11-regenerative-design-designing-for-renewal.webp" alt="Regenerative design: designing for renewal" loading="lazy" /></div>
+          <p class="pe-meta">11 Sep 2025 · Wise Habit Talks</p>
+          <h4 class="pe-title">Regenerative design: designing for renewal</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>Design that helps rebuild damaged ecosystems and restore balance to nature and to ourselves: nature-inspired solutions that minimise waste, support the regeneration of resources and care for people’s quality of life. Part of Design Café, our meeting series for architects and designers created with “Architektura-Murator”.</p></div>
+        </li>
+        <li class="pe-card" data-series="exhib" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-05-28-the-sustainable-home-materials-and-solutions.webp" alt="The Sustainable Home - materials and solutions" loading="lazy" /></div>
+          <p class="pe-meta">28-29 May 2025 · Exhibition</p>
+          <h4 class="pe-title">The Sustainable Home - materials and solutions</h4>
+          <p class="pe-place">ARCHITECT@WORK Warsaw</p>
+          <div class="pe-detail" hidden><p>Our Library of Sustainable Materials on the road. At the centre stood a cross-section of an eco-friendly house on stilts, built entirely from materials in the Library - hempcrete, clay plasters, boards from recycled fishing nets, panels pressed from hay and wildflowers, mycelium. Around it, a map of stations with full-size samples connected by natural paths. The exhibition answered the fair’s theme, “Circular Horizons - Designing the Architecture of Tomorrow Today”.</p></div>
+        </li>
+        <li class="pe-card" data-series="dftf" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-05-21-future-of-health.webp" alt="Future of Health" loading="lazy" /></div>
+          <p class="pe-meta">21 May 2025 · Designing for the Future</p>
+          <h4 class="pe-title">Future of Health</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>Health as body and spirit. We discussed the pursuit of longevity - from a return to natural methods to “human+” ideas - and how breakthroughs in medicine, genetics and technology can work together with traditional care and everyday rituals. Part of “Designing for the Future”, our debate series on how we will live, work and relate to technology, held under the patronage of the Polish Creative Industries Development Center.</p></div>
+        </li>
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-04-25-how-to-design-quieter-cities.webp" alt="How to design quieter cities" loading="lazy" /></div>
+          <p class="pe-meta">25 Apr 2025 · Wise Habit Talks</p>
+          <h4 class="pe-title">How to design quieter cities</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>On International Noise Awareness Day, together with the Institute of Acoustic Ecology, we debated why noise is a serious health threat, not just a discomfort, and how design, architecture, urban planning and greenery can shape calmer cities. We looked at examples from Poland and abroad, new technologies and the role of local communities.</p><p class="pe-people"><strong>Speakers:</strong> Alan Grinde, Beata Borowiec, Marcelina Plichta-Wabnik</p></div>
+        </li>
+        <li class="pe-card" data-series="dftf" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-04-23-future-of-education.webp" alt="Future of Education" loading="lazy" /></div>
+          <p class="pe-meta">23 Apr 2025 · Designing for the Future</p>
+          <h4 class="pe-title">Future of Education</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>How should we learn in a world that changes faster than any curriculum? The debate explored how art, design and philosophy build critical thinking, and why lifelong learning - and unlearning - is the basis of adaptability and creativity. Part of “Designing for the Future”, our debate series on how we will live, work and relate to technology, held under the patronage of the Polish Creative Industries Development Center.</p><p class="pe-people"><strong>Speakers:</strong> Michał Nadziak (4CF), Dr Stanisław Konarski (SGH); host: Marcelina Plichta-Wabnik</p></div>
+        </li>
+        <li class="pe-card" data-series="cafe" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-04-10-longevity-design-designing-for-a-long-and-healthy-life.webp" alt="Longevity design: designing for a long and healthy life" loading="lazy" /></div>
+          <p class="pe-meta">10 Apr 2025 · Design Café</p>
+          <h4 class="pe-title">Longevity design: designing for a long and healthy life</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>Spaces and products for a society that lives longer: solutions for every stage of life and products with extended life cycles that support wellbeing and the mindful use of resources. Part of Design Café, our meeting series for architects and designers created with “Architektura-Murator”. Partners: KASPA, COFFEE PLANT, Humanscale.</p><p class="pe-people"><strong>Speakers:</strong> Agnieszka Labus (LAB 60+), Jan Cieśla (Buro Happold, SARP), Marcin Szczelina, Artur Celiński, Marcelina Plichta-Wabnik</p></div>
+        </li>
+        <li class="pe-card" data-series="aware" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-04-07-body-and-touch.webp" alt="Body and Touch" loading="lazy" /></div>
+          <p class="pe-meta">7 Apr 2025 · Be Aware</p>
+          <h4 class="pe-title">Body and Touch</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>The second Be Aware session with MBSR teacher and resilience trainer Kamila Wykrota. A short lecture on how connecting with the body improves wellbeing was followed by a body scan and relaxation exercises.</p><p class="pe-people"><strong>Speakers:</strong> Kamila Wykrota</p></div>
+        </li>
+        <li class="pe-card" data-series="curates" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-03-28-arkadiusz-szwed-ghost-town.webp" alt="Arkadiusz Szwed - Ghost Town" loading="lazy" /></div>
+          <p class="pe-meta">28 Mar 2025 · Wise Habit Curates</p>
+          <h4 class="pe-title">Arkadiusz Szwed - Ghost Town</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>An installation in which ghostly porcelain figurines - the SPRITES series - took over the Wise Habit space, inviting visitors to look at it anew and play. The vernissage began with a talk on how porcelain tableware is made in Polish factories, and the show raised questions about craft, the boundary between art and design, and experimentation. Part of Wise Habit Curates.</p><p class="pe-people"><strong>Speakers:</strong> Arkadiusz Szwed (Glitch Lab, School of Form)</p></div>
+        </li>
+        <li class="pe-card" data-series="dftf" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-03-26-future-of-manufacturing.webp" alt="Future of Manufacturing" loading="lazy" /></div>
+          <p class="pe-meta">26 Mar 2025 · Designing for the Future</p>
+          <h4 class="pe-title">Future of Manufacturing</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>How do we keep making things in a world that can no longer afford the old ways? The debate looked at merging global industrial centres with local producers, the EU and Chinese approaches to regulation, B Corp and products designed for repair and reuse - and took a critical look at the “Outlook 2030” manufacturing report. Held in English. Part of “Designing for the Future”, our debate series on how we will live, work and relate to technology, held under the patronage of the Polish Creative Industries Development Center.</p><p class="pe-people"><strong>Speakers:</strong> Ken Wong (NKI), Wojciech Bagiński (Impactiv.Law, B Lab Global); host: Marcelina Plichta-Wabnik</p><a class="pe-link" href="https://www.youtube.com/watch?v=c7NHkDzlY7k" target="_blank" rel="noopener">Watch on YouTube</a></div>
+        </li>
+        <li class="pe-card" data-series="cafe" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-03-20-art-design-design-for-social-value-and-art-in-design.webp" alt="Art &amp; Design: design for social value and art in design" loading="lazy" /></div>
+          <p class="pe-meta">20 Mar 2025 · Design Café</p>
+          <h4 class="pe-title">Art &amp; Design: design for social value and art in design</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>What happens when art leaves the gallery and enters everyday life? We talked about the boundary between art and design, art in public space and participation, biophilia, and why money is still a taboo in creative work. Part of Design Café, our meeting series for architects and designers created with “Architektura-Murator”.</p><p class="pe-people"><strong>Speakers:</strong> Szymon Wojciechowski (APA Wojciechowski), Arkadiusz Szwed (Glitch Lab), Tytus Klepacz (Here Comes The Sun), Artur Celiński, Marcelina Plichta-Wabnik</p></div>
+        </li>
+        <li class="pe-card" data-series="aware" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-03-03-breath.webp" alt="Breath" loading="lazy" /></div>
+          <p class="pe-meta">3 Mar 2025 · Be Aware</p>
+          <h4 class="pe-title">Breath</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>The first session of the Be Aware series with MBSR teacher Kamila Wykrota: a lecture on how conscious breathing relieves stress and builds self-awareness, followed by breathing techniques for calm and balance.</p><p class="pe-people"><strong>Speakers:</strong> Kamila Wykrota</p></div>
+        </li>
+        <li class="pe-card" data-series="cafe" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-02-20-inclusive-design-designing-for-community-and-people.webp" alt="Inclusive Design: designing for community and people" loading="lazy" /></div>
+          <p class="pe-meta">20 Feb 2025 · Design Café</p>
+          <h4 class="pe-title">Inclusive Design: designing for community and people</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>The first Design Café. We discussed design that integrates rather than excludes - accessibility built in from the start, involving users in the process, new housing models such as senior cohousing, the intergenerational city and moving from “smart” to “wise” technology. Part of Design Café, our meeting series for architects and designers created with “Architektura-Murator”.</p><p class="pe-people"><strong>Speakers:</strong> Joanna Krokosz (ASP Kraków), Jarosław Bogucki (Integracja LAB), Zuzanna Mielczarek (NIAiU), Artur Celiński, Marcelina Plichta-Wabnik</p></div>
+        </li>
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2025-01-23-premiere-of-salon-warszawski-with-archisnob.webp" alt="Premiere of “Salon Warszawski” with ArchiSnob" loading="lazy" /></div>
+          <p class="pe-meta">23 Jan 2025 · Wise Habit Talks</p>
+          <h4 class="pe-title">Premiere of “Salon Warszawski” with ArchiSnob</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A pop-up premiere of “Salon Warszawski”, a new programme by architecture critic Marcin Szczelina, with Wise Habit as partner. In his Saska Kępa apartment he cooks and talks with guests from architecture, culture and design. The evening included the first episode, a conversation with the host and director Marcin Jach, and a DJ set.</p><p class="pe-people"><strong>Speakers:</strong> Marcin Szczelina, Marcin Jach</p></div>
+        </li>
+        </ul>
+      </div>
+      <div class="pe-year">
+        <h3 class="pe-year__label">2024</h3>
+        <ul class="pe-grid">
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-11-28-wise-to-wear-you-the-positive-impact-of-fashion.webp" alt="Wise to Wear You - the positive impact of fashion" loading="lazy" /></div>
+          <p class="pe-meta">28 Nov 2024 · Wise Habit Talks</p>
+          <h4 class="pe-title">Wise to Wear You - the positive impact of fashion</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>An evening with our ESG partner LG about conscious fashion: quality over overproduction, local production, inclusive design for every age and how clothing choices affect wellbeing. Guests could also try the LG Styler clothing care system.</p><p class="pe-people"><strong>Speakers:</strong> Ilona Majer and Rafał Michalak (MMC), Sylwia Antoszkiewicz; host: Marcelina Plichta-Wabnik</p></div>
+        </li>
+        <li class="pe-card" data-series="aware" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-09-27-yoga-with-czue-drogi.webp" alt="Yoga with “Czułe drogi”" loading="lazy" /></div>
+          <p class="pe-meta">27 Sep 2024 · Be Aware</p>
+          <h4 class="pe-title">Yoga with “Czułe drogi”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>One of a September series of yoga classes with the “Czułe Drogi” studio, about finding balance between body and mind and the small, intentional changes that support everyday wellbeing.</p></div>
+        </li>
+        <li class="pe-card" data-series="dftf" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-09-25-future-of-water.webp" alt="Future of Water" loading="lazy" /></div>
+          <p class="pe-meta">25 Sep 2024 · Designing for the Future</p>
+          <h4 class="pe-title">Future of Water</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A panel about our relationship with water and how to manage water resources in homes and cities, with Aarke products presented on site. Held in English.</p></div>
+        </li>
+        <li class="pe-card" data-series="aware" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-09-25-yoga-with-czue-drogi.webp" alt="Yoga with “Czułe drogi”" loading="lazy" /></div>
+          <p class="pe-meta">25 Sep 2024 · Be Aware</p>
+          <h4 class="pe-title">Yoga with “Czułe drogi”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>One of a September series of yoga classes with the “Czułe Drogi” studio, about finding balance between body and mind and the small, intentional changes that support everyday wellbeing.</p></div>
+        </li>
+        <li class="pe-card" data-series="aware" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-09-23-yoga-with-czue-drogi.webp" alt="Yoga with “Czułe drogi”" loading="lazy" /></div>
+          <p class="pe-meta">23 Sep 2024 · Be Aware</p>
+          <h4 class="pe-title">Yoga with “Czułe drogi”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>One of a September series of yoga classes with the “Czułe Drogi” studio, about finding balance between body and mind and the small, intentional changes that support everyday wellbeing.</p></div>
+        </li>
+        <li class="pe-card" data-series="movies" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-09-19-nina.webp" alt="“Nina”" loading="lazy" /></div>
+          <p class="pe-meta">19 Sep 2024 · Wise Movies</p>
+          <h4 class="pe-title">“Nina”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A screening of “Nina”, a film about love, parenthood and discovering one’s own identity, part of a September cycle of films about the choices that shape our lives. Part of Wise Movies.</p></div>
+        </li>
+        <li class="pe-card" data-series="aware" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-09-09-world-wellbeing-day.webp" alt="World Wellbeing Day" loading="lazy" /></div>
+          <p class="pe-meta">9 Sep 2024 · Be Aware</p>
+          <h4 class="pe-title">World Wellbeing Day</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A celebration of holistic health and self-care: meeting like-minded people, sharing experiences and learning how small, intentional changes affect our wellbeing.</p></div>
+        </li>
+        <li class="pe-card" data-series="aware" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-07-05-meditation-with-agnieszka-passendorfer.webp" alt="Meditation with Agnieszka Passendorfer" loading="lazy" /></div>
+          <p class="pe-meta">5 Jul 2024 · Be Aware</p>
+          <h4 class="pe-title">Meditation with Agnieszka Passendorfer</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A 40-minute morning meditation in the Concept Store with yoga and meditation teacher Agnieszka Passendorfer - simple techniques to raise energy, calm the mind and support focus and creativity. Open to beginners and experienced practitioners.</p><p class="pe-people"><strong>Speakers:</strong> Agnieszka Passendorfer</p></div>
+        </li>
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-07-01-architecture-without-garbage-pro-environmental-solutions-in-.webp" alt="Architecture Without Garbage: pro-environmental solutions in design and construction" loading="lazy" /></div>
+          <p class="pe-meta">1 Jul 2024 · Wise Habit Talks</p>
+          <h4 class="pe-title">Architecture Without Garbage: pro-environmental solutions in design and construction</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>What makes architecture good, should it be timeless, and how can it be friendly not only to people but to the planet? Guests presented their projects and material solutions, and the evening included a product launch by the tre product brand.</p><p class="pe-people"><strong>Speakers:</strong> Artur Chołdzyński, Paweł Garus and Jerzy Woźniak (mode:lina™); hosts: Marcin Szczelina, Marcelina Plichta-Wabnik</p></div>
+        </li>
+        <li class="pe-card" data-series="aware" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-06-21-yoga-with-justyna-traczyk.webp" alt="Yoga with Justyna Traczyk" loading="lazy" /></div>
+          <p class="pe-meta">21 Jun 2024 · Be Aware</p>
+          <h4 class="pe-title">Yoga with Justyna Traczyk</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A gentle practice on the tenth International Day of Yoga, led by Justyna Traczyk, founder of MERU Shala and EcoYogicCollective, who brings a holistic, trauma-informed approach to yoga.</p><p class="pe-people"><strong>Speakers:</strong> Justyna Traczyk</p></div>
+        </li>
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-06-20-from-self-care-to-collective-care.webp" alt="From self-care to collective care" loading="lazy" /></div>
+          <p class="pe-meta">20 Jun 2024 · Wise Habit Talks</p>
+          <h4 class="pe-title">From self-care to collective care</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>We need time to care for ourselves, responsibility for others, and a community that cares for us in fragile moments. The panel talked about all three.</p><p class="pe-people"><strong>Speakers:</strong> Justyna Traczyk (EcoYogicCollective), Stefania Włostowska (Zero Editions), Justyna Filipek (Patagonia), Marta Majchrzak</p></div>
+        </li>
+        <li class="pe-card" data-series="curates" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-06-13-android-portraits.webp" alt="Android Portraits" loading="lazy" /></div>
+          <p class="pe-meta">13 Jun 2024 · Wise Habit Curates</p>
+          <h4 class="pe-title">Android Portraits</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>An exhibition of sculptures by Tauart - Katarzyna and Paweł Pałkus - depicting pairs of androids from the planet Utau, slowly drawing visitors into the story of their community. Part of Wise Habit Curates.</p><p class="pe-people"><strong>Speakers:</strong> Katarzyna and Paweł Pałkus (Tauart)</p></div>
+        </li>
+        <li class="pe-card" data-series="aware" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-06-07-meditation-with-agnieszka-passendorfer.webp" alt="Meditation with Agnieszka Passendorfer" loading="lazy" /></div>
+          <p class="pe-meta">7 Jun 2024 · Be Aware</p>
+          <h4 class="pe-title">Meditation with Agnieszka Passendorfer</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A 40-minute morning meditation in the Concept Store with yoga and meditation teacher Agnieszka Passendorfer - simple techniques to raise energy, calm the mind and support focus and creativity. Open to beginners and experienced practitioners.</p><p class="pe-people"><strong>Speakers:</strong> Agnieszka Passendorfer</p></div>
+        </li>
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-06-05-world-environment-day.webp" alt="World Environment Day" loading="lazy" /></div>
+          <p class="pe-meta">5 Jun 2024 · Wise Habit Talks</p>
+          <h4 class="pe-title">World Environment Day</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>Practical action for the environment through the 6 Rs - rethink, reduce, reuse, recycle, refuse, repeat. Following a daily rhythm from sunrise to sunset, we shared tips for sustainable habits based on Wise Habit and LG solutions. The event also marked the start of our collaboration with LG.</p><p class="pe-people"><strong>Speakers:</strong> Małgosia Hermanowicz, Anna Domin, Martyna Zastawna, Marcelina Plichta-Wabnik</p></div>
+        </li>
+        <li class="pe-card" data-series="aware" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-05-10-morning-meditation.webp" alt="Morning meditation" loading="lazy" /></div>
+          <p class="pe-meta">10 May 2024 · Be Aware</p>
+          <h4 class="pe-title">Morning meditation</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A 40-minute morning meditation with yoga and meditation teacher Agnieszka Passendorfer, part of our monthly series of relaxation classes in the Concept Store.</p><p class="pe-people"><strong>Speakers:</strong> Agnieszka Passendorfer</p></div>
+        </li>
+        <li class="pe-card" data-series="movies" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-05-09-perfect-strangers.webp" alt="“Perfect Strangers”" loading="lazy" /></div>
+          <p class="pe-meta">9 May 2024 · Wise Movies</p>
+          <h4 class="pe-title">“Perfect Strangers”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A screening of the Italian comedy-drama “Perfect Strangers” (2016): seven friends at dinner agree to share every message and call they receive, and secrets begin to surface. Part of Wise Movies.</p></div>
+        </li>
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-04-25-in-an-age-of-constant-noise-is-silence-becoming-a-luxury.webp" alt="In an age of constant noise, is silence becoming a luxury?" loading="lazy" /></div>
+          <p class="pe-meta">25 Apr 2024 · Wise Habit Talks</p>
+          <h4 class="pe-title">In an age of constant noise, is silence becoming a luxury?</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A panel on the importance of silence for health, culture and society: how it reduces stress and anxiety, and how noise in homes and cities affects the length and quality of our lives.</p><p class="pe-people"><strong>Speakers:</strong> Dr Joanna Jurga, Karolina Jaruszewska (Embassy of Sound), Alan Grinde, Anna Vonhausen (VANK), Karolina Bykowska (Porta)</p></div>
+        </li>
+        <li class="pe-card" data-series="dftf" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-04-24-designing-for-the-future-iv.webp" alt="Designing for the Future IV" loading="lazy" /></div>
+          <p class="pe-meta">24 Apr 2024 · Designing for the Future</p>
+          <h4 class="pe-title">Designing for the Future IV</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>Regeneration of the planet and of social relations. Does it make sense to learn from nature and non-human wisdom, what defines the aesthetics of sustainable and regenerative materials, and why does our perception of them need to change?</p><p class="pe-people"><strong>Speakers:</strong> Malwina Gruszecka, Malina Tężycka (Mycelium Lab), Jakub Sikora (Maboom), Faustyna Jasek and Karolina Ferenc (Wise Habit)</p></div>
+        </li>
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-04-22-from-the-music-scene-to-polish-national-parks.webp" alt="From the music scene to Polish national parks" loading="lazy" /></div>
+          <p class="pe-meta">22 Apr 2024 · Wise Habit Talks</p>
+          <h4 class="pe-title">From the music scene to Polish national parks</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A conversation with musician Michał Słodowy of KAMP! about “From Park to Park”, his guide to Poland’s national parks inspired by a visit to Yosemite - about conscious sightseeing and building a lasting relationship with nature.</p><p class="pe-people"><strong>Speakers:</strong> Michał Słodowy, Piotr Kasprzak (Wise Habit)</p></div>
+        </li>
+        <li class="pe-card" data-series="movies" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-04-18-the-importance-of-being-an-architect.webp" alt="“The Importance of Being an Architect”" loading="lazy" /></div>
+          <p class="pe-meta">18 Apr 2024 · Wise Movies</p>
+          <h4 class="pe-title">“The Importance of Being an Architect”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A documentary about tomorrow’s architecture through the eyes of Antonio Citterio and Patricia Viel - a truce between nature and urbanisation, with voices from fashion, art and design. Part of Wise Movies.</p></div>
+        </li>
+        <li class="pe-card" data-series="aware" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-04-12-morning-meditation.webp" alt="Morning meditation" loading="lazy" /></div>
+          <p class="pe-meta">12 Apr 2024 · Be Aware</p>
+          <h4 class="pe-title">Morning meditation</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A 40-minute morning meditation with yoga and meditation teacher Agnieszka Passendorfer, part of our monthly series of relaxation classes in the Concept Store.</p><p class="pe-people"><strong>Speakers:</strong> Agnieszka Passendorfer</p></div>
+        </li>
+        <li class="pe-card" data-series="movies" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-04-11-after-work.webp" alt="“After Work”" loading="lazy" /></div>
+          <p class="pe-meta">11 Apr 2024 · Wise Movies</p>
+          <h4 class="pe-title">“After Work”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>Erik Gandini’s documentary travels the world to ask what work means today - from Kuwait and South Korea to the United States - and whether it still has meaning as robots take over more tasks. Part of Wise Movies.</p></div>
+        </li>
+        <li class="pe-card" data-series="movies" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-04-04-the-hermit-of-treig.webp" alt="“The Hermit of Treig”" loading="lazy" /></div>
+          <p class="pe-meta">4 Apr 2024 · Wise Movies</p>
+          <h4 class="pe-title">“The Hermit of Treig”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A documentary portrait of Ken Smith, who has lived alone for 40 years by a Scottish loch without electricity or running water, in a deep relationship with nature. Part of Wise Movies.</p></div>
+        </li>
+        <li class="pe-card" data-series="dftf" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-03-27-designing-for-the-future-iii.webp" alt="Designing for the Future III" loading="lazy" /></div>
+          <p class="pe-meta">27 Mar 2024 · Designing for the Future</p>
+          <h4 class="pe-title">Designing for the Future III</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>Artificial intelligence: revolution or evolution? We looked beyond technology at the social questions and long-term consequences of AI, and whether it can support sustainable development rather than threaten our natural rhythms and values.</p></div>
+        </li>
+        <li class="pe-card" data-series="movies" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-03-14-whale-nation.webp" alt="“Whale Nation”" loading="lazy" /></div>
+          <p class="pe-meta">14 Mar 2024 · Wise Movies</p>
+          <h4 class="pe-title">“Whale Nation”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A nature documentary following whales across oceans from Africa to Antarctica, with a soundtrack featuring Leonard Cohen, Jóhann Jóhannsson and Sigur Rós. Part of Wise Movies.</p></div>
+        </li>
+        <li class="pe-card" data-series="curates" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-03-13-branding-and-emotions.webp" alt="Branding and Emotions" loading="lazy" /></div>
+          <p class="pe-meta">13 Mar 2024 · Wise Habit Curates</p>
+          <h4 class="pe-title">Branding and Emotions</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>An exhibition by Danil Daneliuk, Wise Habit’s art director, opened with a panel on building a strong brand - from vision and visual identity to trademark registration and intellectual property. Partner: Oikos Poland. Part of Wise Habit Curates.</p><p class="pe-people"><strong>Speakers:</strong> Danil Daneliuk, Marcelina Plichta-Wabnik, Anna Sokołowska (Traple)</p></div>
+        </li>
+        <li class="pe-card" data-series="library" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-02-29-sustainable-office.webp" alt="Sustainable office" loading="lazy" /></div>
+          <p class="pe-meta">29 Feb 2024 · Library of Sustainable Materials</p>
+          <h4 class="pe-title">Sustainable office</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>The opening of Agency for the Future and our co-working space with the Library of Sustainable Materials - the first in Poland and third in Europe - for designers, architects and manufacturers. The evening included a welcome panel, a guided tour and a cocktail party. Space designed by Koziej Architekci.</p></div>
+        </li>
+        <li class="pe-card" data-series="dftf" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-02-28-designing-for-the-future-ii.webp" alt="Designing for the Future II" loading="lazy" /></div>
+          <p class="pe-meta">28 Feb 2024 · Designing for the Future</p>
+          <h4 class="pe-title">Designing for the Future II</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>How do we tell stories about the future? From the prophecies of Pythia to today’s long-termism, we asked whether long-term thinking can help us move away from instant gratification and decisions that ignore future generations.</p></div>
+        </li>
+        <li class="pe-card" data-series="movies" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-02-22-ihuman.webp" alt="“iHuman”" loading="lazy" /></div>
+          <p class="pe-meta">22 Feb 2024 · Wise Movies</p>
+          <h4 class="pe-title">“iHuman”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>Tonje Hessen Schei’s documentary about artificial intelligence, power and social control, screened at the Millennium Docs Against Gravity festival. Part of Wise Movies.</p></div>
+        </li>
+        <li class="pe-card" data-series="movies" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-02-15-piosenki-o-miosci.webp" alt="“Piosenki o miłości”" loading="lazy" /></div>
+          <p class="pe-meta">15 Feb 2024 · Wise Movies</p>
+          <h4 class="pe-title">“Piosenki o miłości”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A screening of Tomasz Habowski’s award-winning debut “Songs of Love”, followed by a meeting with the director. Part of Wise Movies.</p><p class="pe-people"><strong>Speakers:</strong> Tomasz Habowski</p></div>
+        </li>
+        <li class="pe-card" data-series="movies" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-02-08-objectified.webp" alt="“Objectified”" loading="lazy" /></div>
+          <p class="pe-meta">8 Feb 2024 · Wise Movies</p>
+          <h4 class="pe-title">“Objectified”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>Gary Hustwit’s documentary about our relationship with manufactured objects and the people who design them - personal expression, identity, consumerism and sustainability. Part of Wise Movies.</p></div>
+        </li>
+        <li class="pe-card" data-series="dftf" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-01-31-designing-for-the-future.webp" alt="Designing for the Future" loading="lazy" /></div>
+          <p class="pe-meta">31 Jan 2024 · Designing for the Future</p>
+          <h4 class="pe-title">Designing for the Future</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>The first debate of the series: who are the consumers and users of tomorrow, and what does it mean to design products and services for everyone on equal terms?</p><p class="pe-people"><strong>Speakers:</strong> Edyta Sadowska, Aleksandra Więcka, Marcelina Plichta-Wabnik, Karolina Ferenc</p></div>
+        </li>
+        <li class="pe-card" data-series="curates" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2024-01-19-katarzyna-pander-liszka.webp" alt="Katarzyna Pander-Liszka" loading="lazy" /></div>
+          <p class="pe-meta">19 Jan 2024 · Wise Habit Curates</p>
+          <h4 class="pe-title">Katarzyna Pander-Liszka</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>The opening of “Return to Dreams - the inner world according to Katarzyna Pander-Liszka”, curated by Anna Domin, preceded by a talk on colour in interior design by Katarzyna Porczak. Part of Wise Habit Curates.</p></div>
+        </li>
+        </ul>
+      </div>
+      <div class="pe-year">
+        <h3 class="pe-year__label">2023</h3>
+        <ul class="pe-grid">
+        <li class="pe-card" data-series="movies" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2023-11-23-it-is-wise-to-be-aware-river.webp" alt="It is Wise to be Aware: “River”" loading="lazy" /></div>
+          <p class="pe-meta">23 Nov 2023 · Wise Movies</p>
+          <h4 class="pe-title">It is Wise to be Aware: “River”</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A screening of “River” (2021), an award-winning documentary on humanity’s relationship with rivers, narrated by Willem Dafoe with music by the Australian Chamber Orchestra.</p></div>
+        </li>
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2023-11-09-wine-design-party-archiday-wise-habit.webp" alt="Wine &amp; Design Party · ArchiDay × Wise Habit" loading="lazy" /></div>
+          <p class="pe-meta">9 Nov 2023 · Wise Habit Talks</p>
+          <h4 class="pe-title">Wine &amp; Design Party · ArchiDay × Wise Habit</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>An evening with ArchiDay for lovers of good, conscious design: progressive Polish designers, selected design, wine and music.</p></div>
+        </li>
+        <li class="pe-card" data-series="talks" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="pe-card__img"><img src="../img/events/event-2023-10-26-it-is-wise-to-be-sustainable-how-not-to-drown-in-waste.webp" alt="It is Wise to be Sustainable: how not to drown in waste?" loading="lazy" /></div>
+          <p class="pe-meta">26 Oct 2023 · Wise Habit Talks</p>
+          <h4 class="pe-title">It is Wise to be Sustainable: how not to drown in waste?</h4>
+          <p class="pe-place">Wise Habit Concept Store</p>
+          <div class="pe-detail" hidden><p>A day about sustainability: a screening of “Matter Out of Place” by Nikolaus Geyrhalter, followed by a panel on reducing waste and the role of architecture in recycling.</p><p class="pe-people"><strong>Speakers:</strong> Marcin Szczelina, Anna Domin</p></div>
+        </li>
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    </main>
 
   <!-- ══ CONTACT + FOOTER ══ -->
   <div class="collab-footer" id="contact">
@@ -221,8 +696,9 @@
   <script>
   /* ── COLOR STRIP ── */
   const COLORS = [
-    {c:'#0E1310',w:130},{c:'#1C3D18',w:150},{c:'#7892A3',w:120},
-    {c:'#81ADBC',w:110},{c:'#9FA39F',w:100},{c:'#E0ADA9',w:110},{c:'#FBDDE1',w:100},{c:'#9FA39F',w:110}
+    {c:'#00003C',w:25},{c:'#000080',w:70},{c:'#0000A4',w:35},{c:'#58071D',w:55},{c:'#DE999F',w:45},{c:'#36803E',w:28},{c:'#0000D3',w:22},{c:'#FF670D',w:12},
+    {c:'#58071D',w:95},{c:'#000000',w:65},{c:'#C2D0D3',w:85},{c:'#8DA6B1',w:28},{c:'#5B7D93',w:35},{c:'#DE999F',w:28},
+    {c:'#0F130F',w:38},{c:'#183518',w:38},{c:'#BFD8D3',w:60},{c:'#4B1672',w:35},{c:'#010052',w:22},{c:'#4B1672',w:28},{c:'#43866B',w:30},{c:'#DE999F',w:55},{c:'#9AE00D',w:18},{c:'#4B1672',w:32},{c:'#BFD8D3',w:45}
   ];
   const SPEED = 0.12;
   const strip = document.getElementById('colorStrip');
@@ -251,5 +727,47 @@
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hamburger.classList.remove('open'); mobileNav.classList.remove('open'); }));
   </script>
   <script src="../js/chat-widget.js" defer></script>
+<script>
+/* "Get in touch" -> footer contact form on this page.
+   Handled in JS because at /creative-talents/lukasz-klimek the <base href="/"> would turn "#contact" into the homepage. */
+document.querySelectorAll('.js-scroll-contact').forEach(a => a.addEventListener('click', e => {
+  const target = document.getElementById('contact');
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+</script>
+<script src="../js/megamenu.js?v=1" defer></script>
+  <div class="pe-modal" id="peModal" hidden>
+    <div class="pe-modal__box" role="dialog" aria-modal="true" aria-labelledby="peModalTitle">
+      <button class="pe-modal__close" type="button" aria-label="Close">Close ✕</button>
+      <div class="pe-modal__img" id="peModalImg"></div>
+      <div class="pe-modal__body">
+        <p class="pe-meta" id="peModalMeta"></p>
+        <h3 class="pe-modal__title" id="peModalTitle"></h3>
+        <p class="pe-place" id="peModalPlace"></p>
+        <div class="pe-modal__text" id="peModalText"></div>
+      </div>
+    </div>
+  </div>
+<script>
+    const modal = document.getElementById('peModal');
+    function openEvent(card) {
+      document.getElementById('peModalImg').innerHTML = card.querySelector('.pe-card__img').innerHTML;
+      document.getElementById('peModalMeta').textContent = card.querySelector('.pe-meta').textContent;
+      document.getElementById('peModalTitle').textContent = card.querySelector('.pe-title').textContent;
+      document.getElementById('peModalPlace').textContent = card.querySelector('.pe-place').textContent;
+      document.getElementById('peModalText').innerHTML = card.querySelector('.pe-detail').innerHTML;
+      modal.hidden = false; document.body.style.overflow = 'hidden';
+      modal.querySelector('.pe-modal__close').focus();
+    }
+    function closeEvent() { modal.hidden = true; document.body.style.overflow = ''; }
+    document.querySelectorAll('.pe-card').forEach(c => {
+      c.addEventListener('click', () => openEvent(c));
+      c.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openEvent(c); } });
+    });
+    modal.addEventListener('click', ev => { if (ev.target === modal || ev.target.closest('.pe-modal__close')) closeEvent(); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !modal.hidden) closeEvent(); });
+</script>
 </body>
 </html>
