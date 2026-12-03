@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Creative Talents - Wise Habit Agency for the Future</title>
   <link rel="stylesheet" href="../css/styles.css" />
-  <link rel="stylesheet" href="../css/megamenu.css?v=1" />
+  <link rel="stylesheet" href="../css/megamenu.css?v=2" />
   <style>
     /* ── Creative Talents (listing) - page-specific ── */
 
@@ -39,6 +39,7 @@
       gap: 64px 24px;
     }
     .talent-card { display: block; color: inherit; }
+    .talents-row-start { grid-column-start: 1; }  /* row 1: Marcin + ArchiSnob, row 2: the rest */
     .talent-card:focus-visible { outline: 1.5px solid var(--black); outline-offset: 6px; }
     .talent-card__media {
       position: relative;
@@ -179,7 +180,7 @@
         <a class="nav__logo-wh" href="https://wisehabit.com" target="_blank"><img src="../img/WH_head.svg" alt="wisehabit.com" /></a>
       </div>
       <ul class="mm-links">
-        <li data-col="about"><button type="button" aria-expanded="false" aria-controls="mmPanel">about</button></li>
+        <li data-col="about"><button type="button" aria-expanded="false" aria-controls="mmPanel" data-href="/#learn-more">about</button></li>
         <li data-col="services"><button type="button" aria-expanded="false" aria-controls="mmPanel">services</button></li>
         <li data-col="library"><button type="button" aria-expanded="false" aria-controls="mmPanel">library</button></li>
         <li data-col="talents"><button type="button" aria-expanded="false" aria-controls="mmPanel">creative talents</button></li>
@@ -191,7 +192,7 @@
       <div class="mm-grid">
         <div class="mm-col" data-col="about">
           <div class="mm-swatch" data-pal="about" aria-hidden="true"></div>
-          <h3>About</h3>
+          <h3><a href="/#learn-more">About</a></h3>
           <ul>
             <li><a href="/#what-we-do">What we do</a></li>
             <li><a href="/#services">Services</a></li>
@@ -216,11 +217,18 @@
           <h3>Library</h3>
           <p>Over 1000 sustainable material samples from 40+ European brands, in Warsaw and online.</p>
         </a>
-        <a class="mm-col" data-col="talents" href="creative-talents.html">
+        <div class="mm-col" data-col="talents">
           <div class="mm-swatch" data-pal="talents" aria-hidden="true"></div>
-          <h3>Creative Talents</h3>
-          <p>Architects, curators, designers, photographers and artists we represent, matched to your project.</p>
-        </a>
+          <h3><a href="creative-talents.html">Creative Talents</a></h3>
+          <ul>
+            <li><a href="creative-talents-marcin-szczelina.html">Marcin Szczelina</a></li>
+            <li><a href="archisnob.html">ArchiSnob</a></li>
+            <li><a href="creative-talents-aleksandra-godlewska.html">Aleksandra Godlewska</a></li>
+            <li><a href="creative-talents-lukasz-klimek.html">Łukasz Klimek</a></li>
+            <li><a href="creative-talents-paulina-grabowska.html">Paulina Grabowska</a></li>
+            <li><a href="creative-talents-jeremiasz-rzenno.html">Jeremiasz Rzenno</a></li>
+          </ul>
+        </div>
         <div class="mm-col" data-col="exhibitions">
           <div class="mm-swatch" data-pal="exhibitions" aria-hidden="true"></div>
           <h3>Exhibitions &amp; Conferences</h3>
@@ -256,7 +264,42 @@
       <div class="inner">
         <ul class="talents-grid">
 
-          <!-- 1 · Łukasz Klimek -->
+          <!-- 1 · Marcin Szczelina -->
+          <li>
+            <a class="talent-card" href="creative-talents-marcin-szczelina.html">
+              <div class="talent-card__media">
+                <img src="../img/creative-talent-marcin-szczelina-portrait.webp" alt="Marcin Szczelina" width="375" height="500" loading="lazy" onerror="this.style.display='none'" />
+              </div>
+              <h2 class="talent-card__name">Marcin Szczelina</h2>
+              <p class="talent-card__role">Architecture Critic &amp; Curator</p>
+              <p class="talent-card__loc">Warsaw</p>
+            </a>
+          </li>
+
+          <!-- 2 · ArchiSnob -->
+          <li>
+            <a class="talent-card" href="archisnob.html">
+              <div class="talent-card__media">
+                <img src="../img/creative-talent-archisnob-portrait.webp" alt="ArchiSnob magazine" width="1012" height="1350" loading="lazy" onerror="this.style.display='none'" />
+              </div>
+              <h2 class="talent-card__name">ArchiSnob</h2>
+              <p class="talent-card__role">Architecture &amp; Design Magazine</p>
+              <p class="talent-card__loc">by Marcin Szczelina</p>
+            </a>
+          </li>
+
+          <!-- 3 · Aleksandra Godlewska -->
+          <li class="talents-row-start">
+            <a class="talent-card" href="creative-talents-aleksandra-godlewska.html">
+              <div class="talent-card__media">
+                <img src="../img/creative-talent-aleksandra-godlewska-portrait.webp" alt="Aleksandra Godlewska" width="1200" height="1600" loading="lazy" onerror="this.style.display='none'" />
+              </div>
+              <h2 class="talent-card__name">Aleksandra Godlewska</h2>
+              <p class="talent-card__role">Art Direction &amp; Creative Placemaking</p>
+            </a>
+          </li>
+
+          <!-- 4 · Łukasz Klimek -->
           <li>
             <a class="talent-card" href="creative-talents-lukasz-klimek.html">
               <div class="talent-card__media">
@@ -269,37 +312,6 @@
             </a>
           </li>
 
-          <!-- 2 · Marcin Szczelina -->
-          <li>
-            <a class="talent-card" href="creative-talents-marcin-szczelina.html">
-              <div class="talent-card__media">
-                <img src="../img/creative-talent-marcin-szczelina-portrait.webp" alt="Marcin Szczelina" width="375" height="500" loading="lazy" onerror="this.style.display='none'" />
-              </div>
-              <h2 class="talent-card__name">Marcin Szczelina</h2>
-              <p class="talent-card__role">Architecture Critic &amp; Curator</p>
-              <p class="talent-card__loc">Warsaw</p>
-            </a>
-          </li>
-          <!-- 3 · Aleksandra Godlewska -->
-          <li>
-            <a class="talent-card" href="creative-talents-aleksandra-godlewska.html">
-              <div class="talent-card__media">
-                <img src="../img/creative-talent-aleksandra-godlewska-portrait.webp" alt="Aleksandra Godlewska" width="1200" height="1600" loading="lazy" onerror="this.style.display='none'" />
-              </div>
-              <h2 class="talent-card__name">Aleksandra Godlewska</h2>
-              <p class="talent-card__role">Art Direction &amp; Creative Placemaking</p>
-            </a>
-          </li>
-          <!-- 4 · Jeremiasz Rzenno -->
-          <li>
-            <a class="talent-card" href="creative-talents-jeremiasz-rzenno.html">
-              <div class="talent-card__media">
-                <img src="../img/creative-talent-jeremiasz-rzenno-portrait.webp" alt="Jeremiasz Rzenno" width="896" height="1200" loading="lazy" onerror="this.style.display='none'" />
-              </div>
-              <h2 class="talent-card__name">Jeremiasz Rzenno</h2>
-              <p class="talent-card__role">Design Strategist, Writer &amp; Educator</p>
-            </a>
-          </li>
           <!-- 5 · Paulina Grabowska -->
           <li>
             <a class="talent-card" href="creative-talents-paulina-grabowska.html">
@@ -309,6 +321,17 @@
               <h2 class="talent-card__name">Paulina Grabowska</h2>
               <p class="talent-card__role">Sustainable &amp; Regenerative Design</p>
               <p class="talent-card__loc">Warsaw</p>
+            </a>
+          </li>
+
+          <!-- 6 · Jeremiasz Rzenno -->
+          <li>
+            <a class="talent-card" href="creative-talents-jeremiasz-rzenno.html">
+              <div class="talent-card__media">
+                <img src="../img/creative-talent-jeremiasz-rzenno-portrait.webp" alt="Jeremiasz Rzenno" width="896" height="1200" loading="lazy" onerror="this.style.display='none'" />
+              </div>
+              <h2 class="talent-card__name">Jeremiasz Rzenno</h2>
+              <p class="talent-card__role">Design Strategist, Writer &amp; Educator</p>
             </a>
           </li>
 
@@ -440,6 +463,6 @@
 /* Placeholder talent cards keep href="#" - stop them from jumping to the top */
 document.querySelectorAll('.talent-card[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 </script>
-<script src="../js/megamenu.js?v=1" defer></script>
+<script src="../js/megamenu.js?v=2" defer></script>
 </body>
 </html>

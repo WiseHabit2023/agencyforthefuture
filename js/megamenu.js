@@ -11,9 +11,9 @@
 
   function sectionOf(path) {
     var p = path.toLowerCase();
-    if (/creative-talents/.test(p)) return 'talents';
+    if (/(creative-talents|archisnob)/.test(p)) return 'talents';
     if (/library/.test(p)) return 'library';
-    if (/(exhibitions|power-of-three|lust-for-life|design-business-conference|archive|archisnob)/.test(p)) return 'exhibitions';
+    if (/(exhibitions|power-of-three|lust-for-life|design-business-conference|archive)/.test(p)) return 'exhibitions';
     if (/(design|\/rd|rd\.html|product-|branding|portfolio-)/.test(p)) return 'services';
     return 'all';
   }
@@ -50,7 +50,10 @@
     items.forEach(function (li) {
       var b = li.querySelector('button');
       li.addEventListener('mouseenter', open);
-      b.addEventListener('click', function () { nav.classList.contains('is-open') ? close() : open(); });
+      b.addEventListener('click', function () {
+        if (b.dataset.href) { close(); location.href = b.dataset.href; return; }  /* e.g. "about" -> Our values */
+        nav.classList.contains('is-open') ? close() : open();
+      });
       b.addEventListener('focus', open);
     });
     nav.addEventListener('mouseleave', function () { closeT = setTimeout(close, 180); });

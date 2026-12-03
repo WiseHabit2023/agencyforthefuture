@@ -12,7 +12,7 @@
   </script>
   <title>Łukasz Klimek - Photographer &amp; Creative Producer · Wise Habit</title>
   <link rel="stylesheet" href="../css/styles.css" />
-  <link rel="stylesheet" href="../css/megamenu.css?v=1" />
+  <link rel="stylesheet" href="../css/megamenu.css?v=2" />
   <style>
     /* ── Creative Talent profile - page-specific ── */
 
@@ -349,7 +349,7 @@
         <a class="nav__logo-wh" href="https://wisehabit.com" target="_blank"><img src="../img/WH_head.svg" alt="wisehabit.com" /></a>
       </div>
       <ul class="mm-links">
-        <li data-col="about"><button type="button" aria-expanded="false" aria-controls="mmPanel">about</button></li>
+        <li data-col="about"><button type="button" aria-expanded="false" aria-controls="mmPanel" data-href="/#learn-more">about</button></li>
         <li data-col="services"><button type="button" aria-expanded="false" aria-controls="mmPanel">services</button></li>
         <li data-col="library"><button type="button" aria-expanded="false" aria-controls="mmPanel">library</button></li>
         <li data-col="talents"><button type="button" aria-expanded="false" aria-controls="mmPanel">creative talents</button></li>
@@ -361,7 +361,7 @@
       <div class="mm-grid">
         <div class="mm-col" data-col="about">
           <div class="mm-swatch" data-pal="about" aria-hidden="true"></div>
-          <h3>About</h3>
+          <h3><a href="/#learn-more">About</a></h3>
           <ul>
             <li><a href="/#what-we-do">What we do</a></li>
             <li><a href="/#services">Services</a></li>
@@ -386,11 +386,18 @@
           <h3>Library</h3>
           <p>Over 1000 sustainable material samples from 40+ European brands, in Warsaw and online.</p>
         </a>
-        <a class="mm-col" data-col="talents" href="creative-talents.html">
+        <div class="mm-col" data-col="talents">
           <div class="mm-swatch" data-pal="talents" aria-hidden="true"></div>
-          <h3>Creative Talents</h3>
-          <p>Architects, curators, designers, photographers and artists we represent, matched to your project.</p>
-        </a>
+          <h3><a href="creative-talents.html">Creative Talents</a></h3>
+          <ul>
+            <li><a href="creative-talents-marcin-szczelina.html">Marcin Szczelina</a></li>
+            <li><a href="archisnob.html">ArchiSnob</a></li>
+            <li><a href="creative-talents-aleksandra-godlewska.html">Aleksandra Godlewska</a></li>
+            <li><a href="creative-talents-lukasz-klimek.html">Łukasz Klimek</a></li>
+            <li><a href="creative-talents-paulina-grabowska.html">Paulina Grabowska</a></li>
+            <li><a href="creative-talents-jeremiasz-rzenno.html">Jeremiasz Rzenno</a></li>
+          </ul>
+        </div>
         <div class="mm-col" data-col="exhibitions">
           <div class="mm-swatch" data-pal="exhibitions" aria-hidden="true"></div>
           <h3>Exhibitions &amp; Conferences</h3>
@@ -795,6 +802,6 @@ document.querySelectorAll('.js-scroll-contact').forEach(a => a.addEventListener(
   target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }));
 </script>
-<script src="../js/megamenu.js?v=1" defer></script>
+<script src="../js/megamenu.js?v=2" defer></script>
 </body>
 </html>
