@@ -7,11 +7,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://agency.wisehabit.com/about</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>https://agency.wisehabit.com/creative-talents</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>

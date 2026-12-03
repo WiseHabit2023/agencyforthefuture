@@ -12,10 +12,13 @@
     { "source": "/:path*-blog-pol-:id([0-9]+).html", "destination": "/", "permanent": true },
     { "source": "/:path*-stock-:id([0-9]+)-eng.html", "destination": "/", "permanent": true },
     { "source": "/:path*.phtml", "destination": "/", "permanent": true },
-    { "source": "/team", "destination": "/about#team", "permanent": true },
-    { "source": "/awards", "destination": "/about#awards", "permanent": true },
-    { "source": "/media", "destination": "/about#media", "permanent": true },
-    { "source": "/clients", "destination": "/about#clients", "permanent": true }
+    { "source": "/about", "destination": "/", "permanent": true },
+    { "source": "/about.html", "destination": "/", "permanent": true },
+    { "source": "/eng/about.html", "destination": "/", "permanent": true },
+    { "source": "/team", "destination": "/#team", "permanent": true },
+    { "source": "/awards", "destination": "/#awards", "permanent": true },
+    { "source": "/media", "destination": "/", "permanent": true },
+    { "source": "/clients", "destination": "/#clients", "permanent": true }
   ],
   "rewrites": [
     { "source": "/", "destination": "/eng/index.html" },
@@ -23,6 +26,7 @@
     { "source": "/creative-talents/marcin-szczelina", "destination": "/eng/creative-talents-marcin-szczelina.html" },
     { "source": "/creative-talents/jeremiasz-rzenno", "destination": "/eng/creative-talents-jeremiasz-rzenno.html" },
     { "source": "/creative-talents/aleksandra-godlewska", "destination": "/eng/creative-talents-aleksandra-godlewska.html" },
+    { "source": "/creative-talents/paulina-grabowska", "destination": "/eng/creative-talents-paulina-grabowska.html" },
     { "source": "/:path((?!eng|pl|css|img|js|fonts|api).+)", "destination": "/eng/:path" }
   ],
   "headers": [

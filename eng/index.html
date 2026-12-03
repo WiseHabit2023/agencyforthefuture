@@ -23,6 +23,114 @@
     gtag('js', new Date());
     gtag('config', 'G-5RC3VN9XZ7');
   </script>
+  <style>    /* ── Team (core team, mirrors the pitch deck slide) ── */
+    .about-team { padding: 80px 0; }
+    .about-team__inner { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-h); }
+    .about-team .section-title { padding-bottom: 20px; border-bottom: 1px solid var(--black); margin-bottom: 36px; }
+
+    /* Row 1: two horizontal lead cards (photo left, text right). Row 2: six equal squares. */
+    .team-core { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 40px; }
+    .team-rest { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+    .team-member { min-width: 0; }
+    .team-member--lead { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: start; }
+    .team-member__photo { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #e8e8e8; }
+    .team-member--lead .team-member__photo { aspect-ratio: 22 / 25; }
+    .team-member__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .team-member__info { padding-top: 14px; }
+    .team-member--lead .team-member__info { padding-top: 0; }
+    .team-member__name { font-size: clamp(19px, 1.5vw, 24px); font-weight: 350; line-height: 1.2; letter-spacing: -0.2px; }
+    .team-member__role { font-size: 15px; font-weight: 350; line-height: 1.4; margin-top: 6px; }
+    .team-member__bio { font-size: 16px; line-height: 1.7; margin-top: 16px; }
+
+    @media (max-width: 900px) { .team-core { grid-template-columns: 1fr; gap: 48px; } .team-rest { grid-template-columns: repeat(3, 1fr); gap: 28px 16px; } }
+    @media (max-width: 600px) { .team-member--lead { grid-template-columns: 1fr; gap: 16px; } .team-rest { grid-template-columns: 1fr 1fr; } }
+
+    /* ═══ HOME = homepage + about (2026-12-03) ═══ */
+    .hm-eyebrow { font-size: 15px; font-weight: 350; margin-bottom: 16px; }
+    .hm-title { font-size: clamp(28px, 3.2vw, 42px); font-weight: 300; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 48px; max-width: 900px; }
+    .hm-elements { padding: 40px 0 100px; }
+    .el-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .el-card { display: block; color: inherit; text-decoration: none; transition: opacity .15s; }
+    .el-card:hover { opacity: .55; }
+    .el-bar { display: flex; height: 18px; margin-bottom: 20px; }
+    .el-bar span { display: block; height: 100%; }
+    .el-card h3 { font-size: clamp(20px, 1.6vw, 24px); font-weight: 350; line-height: 1.2; margin-bottom: 10px; }
+    .el-card p { font-size: 16px; line-height: 1.65; }
+
+    .hm-services { padding: 100px 0; background: #fff; }
+    .sv-head { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 48px; align-items: start; margin-bottom: 80px; }
+    .sv-h { font-size: clamp(34px, 3.4vw, 54px); font-weight: 300; letter-spacing: -0.8px; line-height: 1.08; }
+    .sv-head p { font-size: 17px; line-height: 1.6; }
+    .sv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+    .sv-title { display: block; font-size: clamp(20px, 1.6vw, 24px); font-weight: 350; line-height: 1.2; margin-bottom: 14px; color: inherit; text-decoration: none; }
+    a.sv-title:hover { opacity: .55; }
+    .sv-arr { font-size: .85em; }
+    .sv-list { list-style: none; border-top: 1px solid var(--black); }
+    .sv-list li { font-size: 15px; line-height: 1.4; padding: 9px 0; border-bottom: 1px solid var(--black); }
+    .sv-gap { height: 48px; }
+    .trusted { margin-top: 96px; }
+    .trusted__label { font-size: 15px; margin-bottom: 32px; }
+    .trusted__logos { overflow: hidden; }
+    .trusted__track { display: flex; align-items: center; gap: 96px; width: max-content; animation: trusted-marquee 60s linear infinite; }
+    .trusted__track img { height: 44px; width: auto; max-width: none; flex-shrink: 0; object-fit: contain; }
+    .trusted__logos:hover .trusted__track { animation-play-state: paused; }
+    @keyframes trusted-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .about-team { padding: 100px 0 80px; }
+
+    /* makieta: notatki */
+
+    @media (max-width: 1100px) {
+      .el-grid, .sv-grid { grid-template-columns: repeat(2, 1fr); }
+      .sv-head { grid-template-columns: 1fr 1fr; } .sv-h { grid-column: 1 / -1; }
+    }
+    @media (max-width: 600px) {
+      .el-grid, .sv-grid, .sv-head { grid-template-columns: 1fr; }
+      .trusted__track { gap: 56px; } .trusted__track img { height: 34px; }
+    }
+
+    /* ═══ SKALA TYPOGRAFII — jedna dla całej strony głównej ═══
+       XL  tytuł sekcji      clamp(32px, 3.8vw, 60px) / 300
+       S   nadtytuł (eyebrow) 15px / 350
+       M   tytuł karty/kolumny 24px / 350
+       B   tekst              16px / 1.7
+       XS  listy, role        15px                                   */
+    .agency-intro__title, .portfolio__title, .hm-title, .sv-h, #awards .about-logoband__label {
+      font-size: clamp(32px, 3.8vw, 60px); font-weight: 300; line-height: 1.15; letter-spacing: -0.5px; }
+    .agency-intro__eyebrow, .portfolio__eyebrow, .hm-eyebrow, .nutshell__label, .trusted__label {
+      font-size: 15px; font-weight: 350; margin-bottom: 16px; }
+    .intro-card__title, .el-card h3, .sv-title, .team-member__name { font-size: 24px; font-weight: 350; line-height: 1.2; letter-spacing: 0; }
+    .intro-card__text, .el-card p, .sv-head p, .stat-block__desc, .team-member__bio, .portfolio-grid__desc { font-size: 16px; line-height: 1.7; }
+    .sv-list li, .team-member__role { font-size: 15px; }
+    .hm-title { margin-bottom: 0; max-width: none; }
+    .hm-head { margin-bottom: 56px; }
+    .hm-lead { font-size: 16px; line-height: 1.7; max-width: 720px; margin-top: 20px; }
+    /* split header: eyebrow + 2-line title on the left, short description on the right */
+    .hm-split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; align-items: center; }
+    .hm-split .hm-lead { margin-top: 0; max-width: 520px; justify-self: end; }
+    .portfolio-grid__header { margin-bottom: 48px; }
+    #clients { scroll-margin-top: 100px; }  /* menu anchor lands below the fixed nav */
+    .portfolio { padding: 100px 0 120px; }  /* grid no longer touches the blue nutshell */
+    .about-team { padding: 100px 0; }
+    .hm-split > .hm-title, .hm-split > .portfolio__title { margin: 0; }
+    @media (max-width: 900px) { .hm-split { grid-template-columns: 1fr; gap: 20px; } .hm-split .hm-lead { justify-self: start; } .hm-title br, .portfolio__title br { display: none; } }
+    body.hd-center .hm-lead { margin-left: auto; margin-right: auto; }
+    .agency-intro__top { margin-bottom: 56px; }
+    .nutshell__label, .trusted__label { margin-bottom: 40px; }
+    .sv-head { margin-bottom: 64px; }
+
+    /* ═══ WYRÓWNANIE NAGŁÓWKÓW (przełącznik w makiecie) ═══ */
+    body.hd-left .hd { text-align: left; }  /* containers keep their centred max-width; only their content aligns left */
+    body.hd-left .intro-card { text-align: left; align-items: flex-start; }
+    body.hd-left .hd > *, body.hd-left .hd .agency-intro__title, body.hd-left .hd .portfolio__title { margin-left: 0; margin-right: 0; }  /* titles start at the same left edge as everything else */
+    body.hd-center .hd { text-align: center; margin-left: auto; margin-right: auto; }
+    body.hd-center .intro-card { text-align: center; }
+    body.hd-center .sv-head { display: block; max-width: 900px; }
+    body.hd-center .sv-head p { margin-top: 12px; }
+    body.hd-center .hm-title, body.hd-center .portfolio__title { max-width: 1000px; margin-left: auto; margin-right: auto; }
+    body.hd-center .portfolio-grid__desc { margin-left: auto; margin-right: auto; }
+
+  </style>
 </head>
 <body>
 
@@ -48,12 +156,12 @@
           <div class="mm-swatch" data-pal="about" aria-hidden="true"></div>
           <h3>About</h3>
           <ul>
-            <li><a href="about.html">Our story</a></li>
-            <li><a href="about.html#team">Team</a></li>
-            <li><a href="about.html#clients">Clients</a></li>
-            <li><a href="about.html#awards">Awards</a></li>
-            <li><a href="about.html#media">Media</a></li>
-            <li><a href="sustainability.html">Sustainability</a></li>
+            <li><a href="/#what-we-do">What we do</a></li>
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/#clients">Trusted by</a></li>
+            <li><a href="/#team">Team</a></li>
+            <li><a href="/#portfolio">Portfolio</a></li>
+            <li><a href="/#awards">Awards</a></li>
           </ul>
         </div>
         <div class="mm-col" data-col="services">
@@ -96,7 +204,6 @@
   </div>
 
   <main class="page-content">
-
     <!-- ══ HERO CAROUSEL ══ -->
     <section class="hero hero--carousel">
 
@@ -168,14 +275,14 @@
           </h1>
         </div>
         <div class="hero-content__panel" data-slide="4">
-          <p class="hero__tag">sustainability – impact strategy</p>
+          <p class="hero__tag">sustainability - impact strategy</p>
           <h1 class="hero__title">
             Our path to
             <span class="line2">a sustainable world</span>
           </h1>
         </div>
         <div class="hero-content__panel" data-slide="5">
-          <p class="hero__tag">R&amp;D – product implementation</p>
+          <p class="hero__tag">R&amp;D - product implementation</p>
           <h1 class="hero__title">
             Reliability &amp; fairness
             <span class="line2">of new product implementation</span>
@@ -195,7 +302,7 @@
               </button>
             </div>
             <div class="hero__ctas-set" data-slide="1">
-              <a href="about.html" class="btn btn--outline">
+              <a href="#what-we-do" class="btn btn--outline">
                 go to about
                 <svg class="icon-arr" width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5H11.5M7.5 2.5L11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
@@ -285,69 +392,134 @@
       </div>
     </section>
 
-    <!-- ══ SERVICES ══ -->
-    <section class="services">
-      <div class="services__header inner">
-        <p class="services__eyebrow">services</p>
-        <h2 class="services__title">We are convinced the change starts<br>from design and designers</h2>
+    <!-- ══ AGENCY ELEMENTS ══ -->
+    <section class="hm-elements" id="what-we-do">
+      <div class="inner">
+        <div class="hm-head hd">
+          <p class="hm-eyebrow">wise habit agency for the future</p>
+          <h2 class="hm-title">What we do for ourselves,<br>we offer to others</h2>
+        </div>
+        <div class="el-grid">
+          <a class="el-card" href="#services"><div class="el-bar" aria-hidden="true"><span style="flex:74 1 0;background:#000039"></span><span style="flex:28 1 0;background:#00007D"></span><span style="flex:197 1 0;background:#00009C"></span><span style="flex:71 1 0;background:#561215"></span><span style="flex:11 1 0;background:#DBA3A5"></span><span style="flex:83 1 0;background:#3D7C3B"></span></div><h3>Services</h3><p>Strategy, design, R&amp;D, product sourcing and branding - from idea to a market-ready product.</p></a>
+          <a class="el-card" href="library.html"><div class="el-bar" aria-hidden="true"><span style="flex:28 1 0;background:#4A7E44"></span><span style="flex:19 1 0;background:#0000DA"></span><span style="flex:32 1 0;background:#EE7230"></span><span style="flex:157 1 0;background:#54131E"></span><span style="flex:37 1 0;background:#000000"></span><span style="flex:189 1 0;background:#C5D1D3"></span></div><h3>Library of Sustainable Materials</h3><p>Sustainable and innovative materials for architecture, product design and more.</p></a>
+          <a class="el-card" href="creative-talents.html"><div class="el-bar" aria-hidden="true"><span style="flex:36 1 0;background:#C5D0D3"></span><span style="flex:60 1 0;background:#98A9B5"></span><span style="flex:12 1 0;background:#657F93"></span><span style="flex:29 1 0;background:#D09B9F"></span><span style="flex:44 1 0;background:#0E130F"></span><span style="flex:76 1 0;background:#20351B"></span><span style="flex:178 1 0;background:#C4D7D3"></span><span style="flex:6 1 0;background:#451A6D"></span><span style="flex:9 1 0;background:#0B0353"></span></div><h3>Creative Talents Agency</h3><p>Architects, curators, designers, photographers and artists who support our core team in various projects.</p></a>
+          <a class="el-card" href="exhibitions.html"><div class="el-bar" aria-hidden="true"><span style="flex:100 1 0;background:#471B70"></span><span style="flex:34 1 0;background:#537E6D"></span><span style="flex:204 1 0;background:#E59FA7"></span><span style="flex:17 1 0;background:#A5E53E"></span><span style="flex:14 1 0;background:#4E7E70"></span><span style="flex:11 1 0;background:#451A6F"></span><span style="flex:69 1 0;background:#C5D8D3"></span></div><h3>Exhibitions &amp; Conferences</h3><p>A platform for knowledge, inspiration and community.</p></a>
+        </div>
       </div>
-      <div class="services__grid">
-        <div class="service-col">
-          <div class="service-col__head">
-            <a href="design.html" class="service-col__title-link"><p class="service-col__title">Design <span class="service-col__arr">↗&#xFE0E;</span></p></a>
+    </section>
+
+    <!-- ══ SERVICES (slide 7) ══ -->
+    <section class="hm-services" id="services">
+      <div class="inner">
+        <div class="hm-head">
+          <p class="hm-eyebrow">services</p>
+          <div class="hm-split">
+            <h2 class="hm-title">Design for meanings,<br>feelings &amp; business</h2>
+            <p class="hm-lead">Our design process is based on nearly 20 years of experience in design, product development and business. It focuses on every aspect of the product life cycle, involving professionals from different fields.</p>
           </div>
-          <ul class="service-col__list">
-            <li>Product Research &amp; Strategy</li>
-            <li>Circular Design Strategies</li>
-            <li>UX/UI Design</li>
-            <li>Graphic Design</li>
-            <li>Packaging Design</li>
-            <li>Exhibition Design</li>
-          </ul>
         </div>
-        <div class="service-col">
-          <div class="service-col__head">
-            <a href="design.html" class="service-col__title-link"><p class="service-col__title">Strategy <span class="service-col__arr">↗&#xFE0E;</span></p></a>
-          </div>
-          <ul class="service-col__list">
-            <li>Market &amp; Trends Analysis</li>
-            <li>Product Vision</li>
-            <li>Product Pricing</li>
-            <li>Sales Strategy</li>
-            <li>Implementation Plan</li>
-            <li>Marketing &amp; Sales Assets</li>
-          </ul>
+        <div class="sv-grid">
+          <div class="sv-col"><p class="sv-title">Strategy</p><ul class="sv-list"><li>Market &amp; Trends Analysis</li><li>Collection &amp; Product Strategy</li><li>Sales Strategy</li><li>Business Strategy</li><li>Implementation Plan</li><li>Marketing &amp; Communication Strategy</li><li>Art Strategy</li><li>Foresight</li><li>Budget</li></ul></div>
+          <div class="sv-col"><a href="design.html" class="sv-title">Design, R&amp;D &amp; Production <span class="sv-arr">↗&#xFE0E;</span></a><ul class="sv-list"><li>Product Design Research &amp; Strategy</li><li>Circular Design Strategies</li><li>Industrial Design</li><li>UX/UI Design</li><li>Graphic Design</li><li>Packaging Design</li><li>Exhibition Design</li><li>Supplier Sourcing</li><li>Production Budget</li><li>Pre-production Prototyping</li><li>Production Supervision</li></ul></div>
+          <div class="sv-col"><p class="sv-title">Sales &amp; Marketing</p><ul class="sv-list"><li>New Brand Vision &amp; Identity</li><li>Branding &amp; Communication</li><li>Marketing &amp; PR</li><li>Intellectual Property Support</li><li>Cultural Research &amp; Foresight</li><li>Facilitation, Training &amp; Lectures</li><li>Distribution &amp; Sales</li></ul></div>
+          <div class="sv-col"><a href="archisnob.html" class="sv-title">+ ArchiSnob <span class="sv-arr">↗&#xFE0E;</span></a><ul class="sv-list"><li>Advertisement</li><li>Magazine Launches - Gala</li><li>Salon Warszawski</li><li>ArchiSnob Online</li><li>Jury Participation</li></ul>
+            <div class="sv-gap"></div><a href="conference-lust-for-life.html" class="sv-title">+ Lust for Life Conference <span class="sv-arr">↗&#xFE0E;</span></a><ul class="sv-list"><li>Exhibitor</li><li>Partner</li><li>Strategic Partner</li></ul></div>
         </div>
-        <div class="service-col">
-          <div class="service-col__head">
-            <a href="product-implementation.html" class="service-col__title-link"><p class="service-col__title">Production <span class="service-col__arr">↗&#xFE0E;</span></p></a>
+        <div class="trusted" id="clients">
+          <p class="trusted__label hd">Trusted by</p>
+          <div class="trusted__logos">
+            <div class="trusted__track"><img src="../img/clients/mudita.png" alt="Mudita" loading="lazy" /><img src="../img/clients/nki.png" alt="NKI" loading="lazy" /><img src="../img/clients/edwood.png" alt="Edwood" loading="lazy" /><img src="../img/clients/intercontinental.png" alt="InterContinental Warszawa" loading="lazy" /><img src="../img/clients/crowne-plaza.png" alt="Crowne Plaza" loading="lazy" /><img src="../img/Archisnob_logo.svg" alt="ArchiSnob" loading="lazy" /><img src="../img/clients/creative-industries-institute.png" alt="Creative Industries Institute" loading="lazy" /><img src="../img/clients/pulse.png" alt="PULSE Festival" loading="lazy" /><img src="../img/clients/architect-at-work.png" alt="Architect@Work" loading="lazy" /><img src="../img/clients/readiy.png" alt="Readiy" loading="lazy" /><img src="../img/clients/ld-seating.png" alt="LD Seating" loading="lazy" /><img src="../img/clients/mudita.png" alt="Mudita" loading="lazy" aria-hidden="true" /><img src="../img/clients/nki.png" alt="NKI" loading="lazy" aria-hidden="true" /><img src="../img/clients/edwood.png" alt="Edwood" loading="lazy" aria-hidden="true" /><img src="../img/clients/intercontinental.png" alt="InterContinental Warszawa" loading="lazy" aria-hidden="true" /><img src="../img/clients/crowne-plaza.png" alt="Crowne Plaza" loading="lazy" aria-hidden="true" /><img src="../img/Archisnob_logo.svg" alt="ArchiSnob" loading="lazy" aria-hidden="true" /><img src="../img/clients/creative-industries-institute.png" alt="Creative Industries Institute" loading="lazy" aria-hidden="true" /><img src="../img/clients/pulse.png" alt="PULSE Festival" loading="lazy" aria-hidden="true" /><img src="../img/clients/architect-at-work.png" alt="Architect@Work" loading="lazy" aria-hidden="true" /><img src="../img/clients/readiy.png" alt="Readiy" loading="lazy" aria-hidden="true" /><img src="../img/clients/ld-seating.png" alt="LD Seating" loading="lazy" aria-hidden="true" /></div>
           </div>
-          <ul class="service-col__list">
-            <li>Supplier Sourcing</li>
-            <li>Production Budget</li>
-            <li>Prototyping</li>
-            <li>Production Supervision</li>
-          </ul>
         </div>
-        <div class="service-col">
-          <div class="service-col__head">
-            <p class="service-col__title">More ✦</p>
+      </div>
+    </section>
+
+    <!-- ══ TEAM ══ -->
+    <section class="about-team" id="team">
+      <div class="about-team__inner">
+        <div class="hm-head hd"><p class="hm-eyebrow">our team</p><h2 class="hm-title">Built by professionals<br>with an adaptive mindset</h2></div>
+        <div class="team-core">
+
+          <article class="team-member team-member--lead">
+            <div class="team-member__photo"><img src="../img/team-marcelina-plichta-wabnik.webp" alt="Marcelina Plichta-Wabnik" width="440" height="500" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Marcelina Plichta-Wabnik</h3>
+              <p class="team-member__role">Co-founder &amp; CEO</p>
+              <p class="team-member__bio">Founder and CEO of Wise Habit, strategist helping brands grow in a coherent, authentic and scalable way. Specialist in brand building and product commercialization, she has brought over 300 products to market. Lecturer at SWPS and co-creator of the “Design Biznes” programme with IPK. Former CPO at Mudita, with experience at Motorola, EMC/Dell and Securitas. Creator of the Lust for Life, Lust for Business conference.</p>
+            </div>
+          </article>
+
+          <article class="team-member team-member--lead">
+            <div class="team-member__photo"><img src="../img/team-martyna-piasciak.webp" alt="Martyna Piaściak" width="440" height="500" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Martyna Piaściak</h3>
+              <p class="team-member__role">Head of Design</p>
+              <p class="team-member__bio">Industrial designer and consultant driven by a commitment to circularity and sustainability in product design. Creates award-winning products. Honoured as Designer of the Year 2023 by the Polish Institute of Industrial Design. Experienced in various domains, including consumer electronics, watches and furnishings. Leads projects from in-depth research to collaborative ideation and meticulous development. Member of the Polish Design Association.</p>
+            </div>
+          </article>
+
+          <div class="team-rest">
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-igor-czyhin.webp" alt="Igor Czyhin" width="280" height="280" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Igor Czyhin</h3>
+              <p class="team-member__role">Sales Director</p>
+            </div>
+          </article>
+
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-paulina-biedrzycka.webp" alt="Paulina Biedrzycka" width="280" height="280" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Paulina Biedrzycka</h3>
+              <p class="team-member__role">Head of Back Office</p>
+            </div>
+          </article>
+
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-wiktoria-sztachelska.webp" alt="Wiktoria Sztachelska" width="280" height="280" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Wiktoria Sztachelska</h3>
+              <p class="team-member__role">Content Manager</p>
+            </div>
+          </article>
+
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-mikolaj-markowski.webp" alt="Mikołaj Markowski" width="280" height="280" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Mikołaj Markowski</h3>
+              <p class="team-member__role">Designer &amp; Maker</p>
+            </div>
+          </article>
+
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-franciszek-mojsak.webp" alt="Franciszek Mojsak" width="280" height="280" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Franciszek Mojsak</h3>
+              <p class="team-member__role">IT Manager</p>
+            </div>
+          </article>
+
+          <article class="team-member">
+            <div class="team-member__photo"><img src="../img/team-supporting-specialists.webp" alt="" width="800" height="800" loading="lazy" /></div>
+            <div class="team-member__info">
+              <h3 class="team-member__name">Supporting Specialists</h3>
+              <p class="team-member__role">Extending our core design team per project</p>
+            </div>
+          </article>
+
           </div>
-          <ul class="service-col__list">
-            <li>New Brand &amp; Identity</li>
-            <li>Branding &amp; Communication</li>
-            <li>Intellectual Property Support</li>
-          </ul>
         </div>
       </div>
     </section>
 
     <!-- ══ PORTFOLIO GRID ══ -->
-    <section class="portfolio">
+    <section class="portfolio" id="portfolio">
       <div class="portfolio-grid__header">
         <p class="portfolio__eyebrow">our design portfolio</p>
-        <h2 class="portfolio__title">We design for meanings, feelings &amp; business</h2>
-        <p class="portfolio-grid__desc">Entrepreneurial experience and empathetic understanding create meaningful and successful products, handling every development stage from idea to production to exceed market expectations in quality and functionality.</p>
+        <div class="hm-split">
+          <h2 class="portfolio__title">We design for meanings,<br>feelings &amp; business</h2>
+          <p class="hm-lead">Entrepreneurial experience and empathetic understanding create meaningful and successful products, handling every development stage from idea to production to exceed market expectations in quality and functionality.</p>
+        </div>
       </div>
 
       <div class="portfolio-grid">
@@ -427,10 +599,43 @@
       <!-- <a href="design.html" class="portfolio-grid__more">see more projects <svg class="icon-arr" width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5H11.5M7.5 2.5L11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> -->
     </section>
 
+    <!-- ══ NUTSHELL / STATS ══ -->
+    <section class="nutshell">
+      <div class="nutshell__inner">
+        <p class="nutshell__label hd">agency in a nutshell</p>
+        <div class="stats-grid">
+          <div class="stat-block">
+            <p class="stat-block__value">Holistic</p>
+            <p class="stat-block__desc">approach. Empathetic understanding of clients, users, and other life forms, together with a comprehensive approach from idea to product on the market.</p>
+          </div>
+          <div class="stat-block">
+            <p class="stat-block__value">350+</p>
+            <p class="stat-block__desc">Access to 350 verified suppliers &amp; manufacturers with huge range of materials and techniques.</p>
+          </div>
+          <div class="stat-block">
+            <p class="stat-block__value">Circular</p>
+            <p class="stat-block__desc">strategies. Design with sustainability in mind and the circular product lifecycle at its core.</p>
+          </div>
+          <div class="stat-block">
+            <p class="stat-block__value">20+</p>
+            <p class="stat-block__desc">Over 20 years of entrepreneurs perspective enabling better understanding of business.</p>
+          </div>
+          <div class="stat-block">
+            <p class="stat-block__value">Awards</p>
+            <p class="stat-block__desc">Portfolio of designs with international design awards &amp; title of Designer of the Year 2023 by Polish Institute of Industrial Design.</p>
+          </div>
+          <div class="stat-block">
+            <p class="stat-block__value">40+</p>
+            <p class="stat-block__desc">Library of Sustainable Materials features more than 40 European brands.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ══ AWARDS ══ -->
     <section class="about-logoband" id="awards">
       <div class="about-logoband__inner">
-        <p class="about-logoband__label">Awards</p>
+        <p class="about-logoband__label hd">Awards</p>
         <div class="about-logoband__logos">
           <div class="about-logoband__marquee" role="img" aria-label="Awards: A'Design Award Winner 2022 Iron, iF Design Award 2022, Red Dot Winner 2023, must have, iF Design Award 2024">
             <img src="../img/award-addesign.png" alt="" loading="lazy" />
@@ -468,151 +673,6 @@
       </div>
     </section>
 
-    <!-- ══ NUTSHELL / STATS ══ -->
-    <section class="nutshell">
-      <div class="nutshell__inner">
-        <p class="nutshell__label">agency in a nutshell</p>
-        <div class="stats-grid">
-          <div class="stat-block">
-            <p class="stat-block__value">Holistic</p>
-            <p class="stat-block__desc">approach. Empathetic understanding of clients, users, and other life forms, together with a comprehensive approach from idea to product on the market.</p>
-          </div>
-          <div class="stat-block">
-            <p class="stat-block__value">350+</p>
-            <p class="stat-block__desc">Access to 350 verified suppliers &amp; manufacturers with huge range of materials and techniques.</p>
-          </div>
-          <div class="stat-block">
-            <p class="stat-block__value">Circular</p>
-            <p class="stat-block__desc">strategies. Design with sustainability in mind and the circular product lifecycle at its core.</p>
-          </div>
-          <div class="stat-block">
-            <p class="stat-block__value">20+</p>
-            <p class="stat-block__desc">Over 20 years of entrepreneurs perspective enabling better understanding of business.</p>
-          </div>
-          <div class="stat-block">
-            <p class="stat-block__value">Awards</p>
-            <p class="stat-block__desc">Portfolio of designs with international design awards &amp; title of Designer of the Year 2023 by Polish Institute of Industrial Design.</p>
-          </div>
-          <div class="stat-block">
-            <p class="stat-block__value">40+</p>
-            <p class="stat-block__desc">Library of Sustainable Materials features more than 40 European brands.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ LIBRARY ══ -->
-    <div class="library-section-outer">
-    <div class="library-section-wrap">
-      <div class="library-section">
-        <div class="library-section__img">
-          <img src="../img/library_mainpage_photo.webp" alt="Library of Sustainable Materials" loading="lazy" />
-        </div>
-        <div class="library-section__content">
-          <p class="library-section__tag">library of sustainable materials</p>
-          <h2 class="library-section__title">Collection of sustainable materials</h2>
-          <p class="library-section__text">Located in Warsaw, both a physical and online resource. Comprehensive collection of sustainable materials that considers various factors. Library features more than 40 European brands, with our collection continuously expanding with more than 1000 materials samples.</p>
-          <a href="library.html" class="btn btn--filled">
-            go to library <svg class="icon-arr" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-    </div>
-
-    <!-- ══ DESIGN PROCESS ══ -->
-    <div class="library-section-outer">
-    <div class="library-section-wrap">
-      <div class="library-section library-section--reverse">
-        <div class="library-section__img">
-          <img src="../img/HOME PAGE DESIGN.webp" alt="Design process" loading="lazy" />
-        </div>
-        <div class="library-section__content">
-          <p class="library-section__tag">how we work</p>
-          <h2 class="library-section__title">Design process</h2>
-          <p class="library-section__text">From insight to implementation: a structured, collaborative process that takes every project through research, concept development, prototyping and production - keeping sustainability and business goals in view at every stage.</p>
-          <a href="design.html" class="btn btn--filled">
-            learn more <svg class="icon-arr" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-    </div>
-
-    <!-- ══ TEAM / ABOUT ══ -->
-    <div class="library-section-outer">
-    <div class="library-section-wrap">
-      <div class="library-section">
-        <div class="library-section__img">
-          <img src="../img/our_team_index.webp" alt="Our team" loading="lazy" />
-        </div>
-        <div class="library-section__content">
-          <p class="library-section__tag">our team</p>
-          <h2 class="library-section__title">Built by professionals with adaptive mindset</h2>
-          <p class="library-section__text">A diverse, multidisciplinary team of designers, strategists and specialists - each project matched with the right expertise, from concept through to market.</p>
-          <a href="contact.html" class="btn btn--filled">
-            meet the team <svg class="icon-arr" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-    </div>
-
-    <!-- ══ BLOG / NEWS ══ -->
-    <!-- hidden temporarily
-    <div class="library-section-outer">
-    <div class="library-section-wrap">
-      <div class="library-section library-section--reverse">
-        <div class="library-section__img">
-          <img src="../img/blog_stories.webp" alt="News" loading="lazy" />
-        </div>
-        <div class="library-section__content">
-          <p class="library-section__tag">news</p>
-          <h2 class="library-section__title">Stories from the studio</h2>
-          <p class="library-section__text">Insights, project updates and behind-the-scenes stories from our work in sustainable design - follow our journey as we shape products and strategies for a better future.</p>
-          <a href="https://wisehabit.com/blog-eng.phtml" target="_blank" class="btn btn--filled">
-            read more <svg class="icon-arr" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-    </div>
-    -->
-
-    <!-- ══ TRUSTED BY ══ -->
-    <section class="about-logoband" id="clients">
-      <div class="about-logoband__inner">
-        <p class="about-logoband__label">Trusted by</p>
-        <div class="about-logoband__logos">
-          <div class="about-logoband__marquee" role="img" aria-label="Trusted by: NKI, InterContinental Warszawa, Archisnob, Creative Industries Institute, Architect at Work, Pulse Festival, Mudita">
-            <img src="../img/NKI_Logo-v1-Black.png" alt="" loading="lazy" />
-            <img src="../img/intercontinental_warszawa.jpg" alt="" loading="lazy" />
-            <img src="../img/Archisnob_logo.svg" alt="" loading="lazy" />
-            <img src="../img/Creative%20Industries%20Institute.png" alt="" loading="lazy" />
-            <img src="../img/architect%20at%20work%20logo.png" alt="" loading="lazy" />
-            <img src="../img/Pulse%20Festival%20logo.png" alt="" loading="lazy" />
-            <img src="../img/Mudita%20logo.png" alt="" loading="lazy" />
-            <img src="../img/NKI_Logo-v1-Black.png" alt="" aria-hidden="true" loading="lazy" />
-            <img src="../img/intercontinental_warszawa.jpg" alt="" aria-hidden="true" loading="lazy" />
-            <img src="../img/Archisnob_logo.svg" alt="" aria-hidden="true" loading="lazy" />
-            <img src="../img/Creative%20Industries%20Institute.png" alt="" aria-hidden="true" loading="lazy" />
-            <img src="../img/architect%20at%20work%20logo.png" alt="" aria-hidden="true" loading="lazy" />
-            <img src="../img/Pulse%20Festival%20logo.png" alt="" aria-hidden="true" loading="lazy" />
-            <img src="../img/Mudita%20logo.png" alt="" aria-hidden="true" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ WE DESIGN FOR ══ -->
-    <section class="design-for-section">
-      <div class="design-for-section__inner">
-        <p class="section-eyebrow">design for meanings</p>
-        <h2 class="design-for-section__title">Holistic perspective is at heart of everything we do as we recognize the interconnectedness of all our actions and creations.</h2>
-      </div>
-    </section>
-
-    <!-- ══ CONTACT ══ -->
   </main>
 
   <!-- ══ CONTACT + FOOTER ══ -->
@@ -659,7 +719,7 @@
           <div class="collab-footer-nav">
             <div class="footer-nav-cols">
               <div class="footer-nav-col">
-                <a href="about.html">About</a>
+                <a href="#what-we-do">About</a>
                 <a href="design.html">Design</a>
                 <a href="product-strategy.html">Product Strategy</a>
                 <a href="branding-ip.html">Branding &amp; IP</a>
