@@ -30,6 +30,18 @@
     .talents-hero .hero__tag { margin-bottom: 8px; }
     .talents-hero__sub { max-width: 760px; }
 
+    /* About the agency - under the hero, above the grid */
+    .talents-about { padding: 16px 0 72px; }
+    .talents-about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .talents-about__text p { font-size: 17px; font-weight: 350; line-height: 1.75; max-width: 600px; }
+    .talents-about__text p + p { margin-top: 16px; }
+    .talents-about__points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
+    .talents-about__points li { border-top: 1px solid var(--black); padding-top: 14px; }
+    .talents-about__points h3 { font-size: 17px; font-weight: 400; line-height: 1.4; margin: 0 0 6px; }
+    .talents-about__points p { font-size: 15px; font-weight: 350; line-height: 1.6; margin: 0; }
+    @media (max-width: 900px) { .talents-about__grid { grid-template-columns: 1fr; gap: 40px; } .talents-about { padding-bottom: 56px; } }
+    @media (max-width: 600px) { .talents-about__points { grid-template-columns: 1fr; gap: 24px; } }
+
     /* Talent grid - large portrait, name + specialization below */
     .talents { padding: 24px 0 120px; }
     .talents-grid {
@@ -212,11 +224,16 @@
             <li><span>Sales &amp; Marketing</span></li>
           </ul>
         </div>
-        <a class="mm-col" data-col="library" href="library.html">
+        <div class="mm-col" data-col="library">
           <div class="mm-swatch" data-pal="library" aria-hidden="true"></div>
-          <h3>Library</h3>
-          <p>Over 1000 sustainable material samples from 40+ European brands, in Warsaw and online.</p>
-        </a>
+          <h3><a href="library.html">Library</a></h3>
+          <ul>
+            <li><a href="library.html#learn-more">About the Library</a></li>
+            <li><a href="library.html#who-its-for">Who it&rsquo;s for</a></li>
+            <li><a href="library.html#what-you-gain">What you gain</a></li>
+            <li><a href="library.html#visit">Visit the Library</a></li>
+          </ul>
+        </div>
         <div class="mm-col" data-col="talents">
           <div class="mm-swatch" data-pal="talents" aria-hidden="true"></div>
           <h3><a href="creative-talents.html">Creative Talents</a></h3>
@@ -256,6 +273,24 @@
         <p class="hero__tag">who we work with</p>
         <h1 class="hero__title">Creative Talents</h1>
         <p class="talents-hero__sub">Independent artists, photographers, producers and designers who shape the visual and conceptual language of our projects.</p>
+      </div>
+    </section>
+
+    <!-- ══ ABOUT THE AGENCY (deck slide 34) ══ -->
+    <section class="talents-about" aria-label="About the Creative Talents Agency">
+      <div class="inner">
+        <div class="talents-about__grid">
+          <div class="talents-about__text">
+            <p>Wise Habit Agency represents the creative industry - architects, curators, designers, photographers and artists - the way a talent agency represents actors, musicians or speakers.</p>
+            <p>We bring together a curated group of creators and combine their skills into one coherent, strategic offer for a single investment: from architectural concept, through art and wellbeing, to communication and promotion.</p>
+          </div>
+          <ol class="talents-about__points">
+            <li><h3>Design value in business terms</h3><p>We translate design value into the language of business, connecting creative ideas with the numbers behind an investment.</p></li>
+            <li><h3>One partner, one package</h3><p>Architecture, art, wellbeing and marketing in a single offer for an investor or developer.</p></li>
+            <li><h3>A curated team</h3><p>Creators selected for complementary skills and shared values, not by chance.</p></li>
+            <li><h3>Real visibility</h3><p>Our own knowledge, networking and events platform, including the Lust for Life. Lust for Business. conference, builds business visibility for the people we represent.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
 

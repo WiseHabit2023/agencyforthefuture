@@ -99,6 +99,32 @@
     }
     /* What you gain - background override */
     .page-section--tinted { background: #ECECEC; }
+
+    /* ── refresh 2026-12: same type scale as the homepage ── */
+    .lib-sec { padding: 0 0 120px; }
+    #who-its-for, #what-you-gain, #visit { scroll-margin-top: 90px; }
+    .lib-sec + .page-section, .mk-note + .page-section { padding-top: 0; }
+    .lib-eyebrow { font-size: 15px; font-weight: 350; margin-bottom: 16px; }
+    .lib-split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; align-items: center; margin-bottom: 48px; }
+    .lib-title { font-size: clamp(28px, 3.2vw, 42px); font-weight: 300; letter-spacing: -0.5px; line-height: 1.2; margin: 0; }
+    .lib-lead { font-size: 16px; line-height: 1.7; font-weight: 350; max-width: 520px; justify-self: end; margin: 0; }
+    .lib-bar { display: flex; height: 10px; width: 180px; }
+    .lib-split .lib-bar { margin-top: 24px; }
+    .lib-open-grid { align-items: stretch; }
+    .lib-open-grid__text { display: flex; flex-direction: column; }
+    .lib-open__sp { flex: 1 1 0; min-height: 24px; }
+    .lib-open__sp--2 { flex-grow: 2; }
+    .lib-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .lib-card h3 { font-size: clamp(20px, 1.6vw, 24px); font-weight: 350; line-height: 1.2; margin-bottom: 10px; }
+    .lib-card p { font-size: 16px; line-height: 1.7; font-weight: 350; }
+    .lib-photo { position: relative; }
+    .lib-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 55%); pointer-events: none; }
+    .lib-photo__facts { position: absolute; left: 40px; right: 40px; bottom: 32px; z-index: 1; display: flex; gap: 72px; color: #fff; }
+    .lib-photo__facts p { font-size: 16px; line-height: 1.4; font-weight: 350; margin: 0; }
+    .lib-photo__facts .lib-photo__value { font-size: clamp(32px, 3.6vw, 52px); font-weight: 300; line-height: 1; letter-spacing: -1px; margin-bottom: 8px; }
+    @media (max-width: 760px) { .lib-cards { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 900px) { .lib-open__sp { display: none; } .lib-open-grid__text .lib-bar { margin-bottom: 24px; } .lib-split { grid-template-columns: 1fr; gap: 20px; } .lib-lead { justify-self: start; } .lib-title br { display: none; } }
+    @media (max-width: 600px) { .lib-cards { grid-template-columns: 1fr; } .lib-photo__facts { left: 20px; right: 20px; bottom: 20px; gap: 28px; } }
   </style>
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
   <meta name="description" content="A curated resource library empowering designers and businesses to make sustainable material choices." />
@@ -159,11 +185,16 @@
             <li><span>Sales &amp; Marketing</span></li>
           </ul>
         </div>
-        <a class="mm-col" data-col="library" href="library.html">
+        <div class="mm-col" data-col="library">
           <div class="mm-swatch" data-pal="library" aria-hidden="true"></div>
-          <h3>Library</h3>
-          <p>Over 1000 sustainable material samples from 40+ European brands, in Warsaw and online.</p>
-        </a>
+          <h3><a href="library.html">Library</a></h3>
+          <ul>
+            <li><a href="library.html#learn-more">About the Library</a></li>
+            <li><a href="library.html#who-its-for">Who it&rsquo;s for</a></li>
+            <li><a href="library.html#what-you-gain">What you gain</a></li>
+            <li><a href="library.html#visit">Visit the Library</a></li>
+          </ul>
+        </div>
         <div class="mm-col" data-col="talents">
           <div class="mm-swatch" data-pal="talents" aria-hidden="true"></div>
           <h3><a href="creative-talents.html">Creative Talents</a></h3>
@@ -238,60 +269,75 @@
       </div>
     </section>
 
-    <!-- ══ LIBRARY FULL-WIDTH PHOTO ══ -->
-    <section style="padding-bottom: 80px;">
-      <div style="max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-h);">
-        <img src="../img/LIBRARY PHOTO.webp" alt="Wise Habit Library of Sustainable Materials" loading="lazy" style="width:100%; height:520px; object-fit:cover; display:block;" />
+    <!-- ══ WHO IT'S FOR ══ -->
+    <section class="lib-sec" id="who-its-for">
+      <div class="inner">
+        <p class="lib-eyebrow">who it's for</p>
+        <div class="lib-split">
+          <div>
+            <h2 class="lib-title">A resource for<br>industry professionals</h2>
+            <div class="lib-bar" aria-hidden="true"><span style="flex:28 1 0;background:#4A7E44"></span><span style="flex:19 1 0;background:#0000DA"></span><span style="flex:32 1 0;background:#EE7230"></span><span style="flex:157 1 0;background:#54131E"></span><span style="flex:37 1 0;background:#000000"></span><span style="flex:189 1 0;background:#C5D1D3"></span></div>
+          </div>
+          <p class="lib-lead">Our goal is to be a valuable resource for industry professionals - giving them the knowledge and materials they need to make conscious, responsible design decisions.</p>
+        </div>
+        <div class="lib-cards">
+          <div class="lib-card"><h3>Architects</h3><p>Choose materials with a known origin, lifecycle and end-of-life potential already at the concept stage.</p></div>
+          <div class="lib-card"><h3>Designers</h3><p>Find, compare and test sustainable materials for products, interiors and exhibitions.</p></div>
+          <div class="lib-card"><h3>Property developers</h3><p>Make material decisions that lower the environmental footprint of an investment.</p></div>
+          <div class="lib-card"><h3>Construction companies</h3><p>Get in touch with manufacturers of sustainable materials and check them in practice.</p></div>
+        </div>
       </div>
     </section>
 
-    <!-- ══ WHAT YOU GAIN ══ -->
-    <section class="page-section page-section--tinted">
-      <div class="inner">
-        <div class="lib-gain-grid">
-          <div class="lib-gain-grid__text">
-            <p class="section-eyebrow">what you gain</p>
-            <h2 class="section-title">What you gain from Library<br>of Sustainable Materials</h2>
-            <div class="lib-gains">
-              <div class="lib-gain-item">
-                <span class="lib-gain-item__num">1 –</span>
-                <p class="lib-gain-item__text">Access to curated industry-leading innovations in regenerative and sustainable materials to inspire.</p>
-              </div>
-              <div class="lib-gain-item">
-                <span class="lib-gain-item__num">2 –</span>
-                <p class="lib-gain-item__text">Discover and connect with suppliers who dare to challenge typical materials and do better things for the Planet.</p>
-              </div>
-              <div class="lib-gain-item">
-                <span class="lib-gain-item__num">3 –</span>
-                <p class="lib-gain-item__text">Sample renting options of all included materials needed for your projects.</p>
-              </div>
-              <div class="lib-gain-item">
-                <span class="lib-gain-item__num">4 –</span>
-                <p class="lib-gain-item__text">Consultation sessions with our experts on material-related aspects of your project.</p>
-              </div>
-            </div>
-          </div>
-          <div class="lib-gain-grid__img">
-            <img src="../img/image-3.png" alt="Library of Sustainable Materials" loading="lazy" />
+    <!-- ══ LIBRARY FULL-WIDTH PHOTO ══ -->
+    <section style="padding-bottom: 80px;">
+      <div style="max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-h);">
+        <div class="lib-photo"><img src="../img/LIBRARY PHOTO.webp" alt="Wise Habit Library of Sustainable Materials" loading="lazy" style="width:100%; height:520px; object-fit:cover; display:block;" />
+          <div class="lib-photo__facts">
+            <div><p class="lib-photo__value">1000+</p><p>material samples</p></div>
+            <div><p class="lib-photo__value">40+</p><p>European brands</p></div>
+            <div><p class="lib-photo__value">Warsaw</p><p>&amp; online</p></div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ══ WHAT YOU GAIN ══ -->
+    <section class="lib-sec" id="what-you-gain">
+      <div class="inner">
+        <p class="lib-eyebrow">what you gain</p>
+        <div class="lib-split">
+          <div>
+            <h2 class="lib-title">What you gain from Library<br>of Sustainable Materials</h2>
+          </div>
+          <p class="lib-lead">Professional curation, expert consultations and direct support in communication with manufacturers give designers the space to act. Because today, time is one of the most valuable resources.</p>
+        </div>
+        <div class="lib-cards">
+          <div class="lib-card"><h3>Curated innovation</h3><p>Access to curated, industry-leading innovations in regenerative and sustainable materials to inspire your work.</p></div>
+          <div class="lib-card"><h3>Direct contact with producers</h3><p>Discover and connect with suppliers who dare to challenge typical materials and do better things for the planet.</p></div>
+          <div class="lib-card"><h3>Sample renting</h3><p>Rent samples of all materials in the collection for the projects you are working on.</p></div>
+          <div class="lib-card"><h3>Expert consultations</h3><p>Consultation sessions with our experts on material-related aspects of your project.</p></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ══ OPEN TO PUBLIC ══ -->
-    <section class="page-section">
+    <section class="page-section" id="visit">
       <div class="inner">
         <div class="lib-open-grid">
           <div>
             <img src="../img/LIBRARY PHOTO 2.webp" alt="Library interior" style="width: 100%; display: block;" loading="lazy" />
           </div>
           <div class="lib-open-grid__text">
+            <span class="lib-open__sp"></span><div class="lib-bar" aria-hidden="true"><span style="flex:28 1 0;background:#4A7E44"></span><span style="flex:19 1 0;background:#0000DA"></span><span style="flex:32 1 0;background:#EE7230"></span><span style="flex:157 1 0;background:#54131E"></span><span style="flex:37 1 0;background:#000000"></span><span style="flex:189 1 0;background:#C5D1D3"></span></div><span class="lib-open__sp"></span>
+            <div>
             <p class="section-eyebrow">our library is open to the public</p>
             <h2 class="section-title">Join us in working towards a better future</h2>
             <p class="body-text">Design is more than aesthetics - it's the beginning of the impact we have on the world. From the concept stage, we make material decisions that shape not only the project itself, but also its environmental footprint.</p>
             <p class="body-text">At Wise Habit, we believe that architects, designers, and creators need a modern tool that not only supports them in making responsible choices, but also truly makes their daily work easier.</p>
-            <p class="body-text">Thanks to professional curation, expert consultations, and direct support in communication with manufacturers, the Library of Sustainable Materials gives designers the space to act. Because today, time is one of the most valuable resources.</p>
             <a href="https://b2b.wisehabit.com/eng_m_material-library-439.html" target="_blank" class="btn btn--filled" style="margin-top: 12px;">go to library <svg class="icon-arr" width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5H11.5M7.5 2.5L11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <span class="lib-open__sp lib-open__sp--2"></span>
           </div>
         </div>
       </div>
