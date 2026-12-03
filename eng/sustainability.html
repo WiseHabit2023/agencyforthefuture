@@ -51,6 +51,52 @@
       .sust-sdg-goals img { width: 100%; height: auto; }
       .sust-challenges-grid { grid-template-columns: 1fr; gap: 40px; }
     }
+
+    /* ── refresh 2026-12: deck slides 11-12, homepage type scale ── */
+    .sw-sec { padding: 0 0 120px; }
+    .sw-sec + .page-section, .mk-note + .page-section { padding-top: 0; }
+    #circular, #wellbeing, #challenges { scroll-margin-top: 90px; }
+    .sw-eyebrow { font-size: 15px; font-weight: 350; margin-bottom: 16px; }
+    .sw-title { font-size: clamp(28px, 3.2vw, 42px); font-weight: 300; letter-spacing: -0.5px; line-height: 1.2; margin: 0; }
+    .sw-bar { display: flex; height: 24px; width: 180px; margin: 28px 0 32px; }
+    .sw-text { font-size: 16px; line-height: 1.7; font-weight: 350; margin: 0; max-width: 560px; }
+    .sw-text + .sw-text { margin-top: 16px; }
+    .sw-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; }
+    .sw-row--rev { grid-template-columns: 1fr 1.25fr; }
+    .sw-row__fig img { width: 100%; height: auto; display: block; }
+    #circular .sw-row__fig img { max-width: 500px; margin: 0 auto; }
+    .sw-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 88px; }
+    .sw-fact__value { font-size: clamp(40px, 4.6vw, 68px); font-weight: 200; line-height: 1; letter-spacing: -1.5px; margin-bottom: 14px; }
+    .sw-fact__desc { font-size: 16px; line-height: 1.6; font-weight: 350; max-width: 260px; }
+    .sw-source { font-size: 13px; line-height: 1.5; margin-top: 32px; }
+    .sw-photo { position: relative; overflow: hidden; }
+    .sw-photo > img { width: 100%; height: 600px; object-fit: cover; display: block; }
+    .sw-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,.6), rgba(0,0,0,.2) 75%), linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0) 45%); }
+    .sw-photo__body { position: absolute; inset: 0; z-index: 1; padding: 56px; display: flex; flex-direction: column; justify-content: center; color: #fff; }
+    .sw-photo__eyebrow { font-size: 15px; font-weight: 350; margin-bottom: 16px; }
+    .sw-photo__title { font-size: clamp(32px, 4vw, 56px); font-weight: 300; letter-spacing: -0.5px; line-height: 1.15; margin: 0; }
+    .sw-photo__list { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+    .sw-photo__list li { font-size: clamp(20px, 2.2vw, 30px); font-weight: 300; line-height: 1.2; white-space: nowrap; }
+    .sw-stake { max-width: 460px; margin: 0 auto; }
+    .sw-sdg { max-width: 480px !important; }
+    .sw-sdg + p { max-width: 480px; }
+    .sust-sdg-goals { grid-template-columns: repeat(3, 120px) !important; }
+    .sust-sdg-goals img { width: 120px !important; height: 120px !important; }
+    @media (max-width: 600px) { .sust-sdg-goals { grid-template-columns: repeat(3, 96px) !important; } .sust-sdg-goals img { width: 96px !important; height: 96px !important; } }
+    @media (max-width: 1100px) { .sust-impact-imgs img { min-height: 0; height: 300px; } }
+    @media (max-width: 1100px) {
+      .sw-row, .sw-row--rev { gap: 48px; }
+      .sw-stake { max-width: 380px; }
+    }
+    @media (max-width: 760px) {
+      .sw-row, .sw-row--rev { grid-template-columns: 1fr; gap: 40px; }
+      .sw-facts { grid-template-columns: 1fr 1fr; gap: 40px 32px; margin-top: 64px; }
+      .sw-title br, .sw-photo__title br { display: none; }
+      .sw-photo > img { height: 560px; }
+      .sw-photo__body { padding: 28px 24px; }
+      .sw-photo__list { margin-top: 28px; gap: 10px; }
+      .sw-stake { max-width: 300px; }
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
   <meta name="description" content="How we embed sustainability into every project - from materials to circular economy principles and responsible design." />
@@ -99,6 +145,7 @@
             <li><a href="/#team">Team</a></li>
             <li><a href="/#portfolio">Portfolio</a></li>
             <li><a href="/#awards">Awards</a></li>
+            <li><a href="sustainability.html">Sustainability</a></li>
           </ul>
         </div>
         <div class="mm-col" data-col="services">
@@ -164,7 +211,7 @@
         </div>
       </div>
       <div class="hero-content">
-        <p class="hero__tag">sustainability – impact strategy</p>
+        <p class="hero__tag">sustainability &amp; wellbeing</p>
         <h1 class="hero__title">Our path to a sustainable world</h1>
         <div class="hero__ctas" style="margin-top:36px;">
           <a href="#learn-more" class="btn btn--outline">learn more <svg class="icon-arr" width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5H11.5M7.5 2.5L11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -195,36 +242,56 @@
       </div>
     </section>
 
-    <!-- CRUCIAL TOPICS -->
-    <section class="page-section page-section--tinted" style="background: #9BB89B;">
+    <!-- ══ CIRCULAR ECONOMY (deck slide 11) ══ -->
+    <section class="sw-sec" id="circular">
+      <div class="inner sw-row">
+        <div class="sw-row__text">
+          <p class="sw-eyebrow">sustainability &amp; circular economy</p>
+          <h2 class="sw-title">Circular economy as a part <br>of our design process</h2>
+          <div class="sw-bar" aria-hidden="true"><span style="flex:74 1 0;background:#000039"></span><span style="flex:28 1 0;background:#00007D"></span><span style="flex:197 1 0;background:#00009C"></span><span style="flex:71 1 0;background:#561215"></span><span style="flex:11 1 0;background:#DBA3A5"></span><span style="flex:83 1 0;background:#3D7C3B"></span></div>
+          <p class="sw-text">Our agency is dedicated to fostering a sustainable world through circular design practices and heightened environmental consciousness.</p>
+          <p class="sw-text">Our goal is to actively contribute to the transition towards a circular economy, guiding businesses on the transformative journey from linear to circular models through purposeful design interventions.</p>
+          <p class="sw-text">We envision a future where sustainable principles drive every aspect of new product implementation, empowering businesses and communities to thrive in harmony with the planet.</p>
+        </div>
+        <div class="sw-row__fig">
+          <img src="../img/sustainability/circular-lifecycle.svg" alt="Circular product lifecycle: sourcing, production, distribution, use and maintenance, repair and second life, return and resell, refurbishment, recycling, disposal" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CHALLENGES - text on a full-width photo ══ -->
+    <section class="sw-sec" id="challenges">
       <div class="inner">
-        <div class="sust-challenges-grid">
-          <div class="sust-challenges-grid__text">
-            <p class="section-eyebrow">challenges we face</p>
-            <h2 class="section-title">The most crucial topics for Wise Habit</h2>
+        <div class="sw-photo">
+          <img src="../img/image-2.png" alt="" loading="lazy" />
+          <div class="sw-photo__body">
             <div>
-              <div class="sust-challenge-item">
-                <span class="sust-challenge-item__num">1 –</span>
-                <p class="sust-challenge-item__text">Consumerism</p>
-              </div>
-              <div class="sust-challenge-item">
-                <span class="sust-challenge-item__num">2 –</span>
-                <p class="sust-challenge-item__text">Customer education</p>
-              </div>
-              <div class="sust-challenge-item">
-                <span class="sust-challenge-item__num">3 –</span>
-                <p class="sust-challenge-item__text">Linear production models</p>
-              </div>
-              <div class="sust-challenge-item">
-                <span class="sust-challenge-item__num">4 –</span>
-                <p class="sust-challenge-item__text">Decline in transparency</p>
-              </div>
+              <p class="sw-photo__eyebrow">challenges we face</p>
+              <h2 class="sw-photo__title">The most crucial topics <br>for Wise Habit</h2>
             </div>
-          </div>
-          <div class="sust-challenges-grid__img">
-            <img src="../img/image-2.png" alt="Sustainability at Wise Habit" loading="lazy" />
+            <ul class="sw-photo__list"><li>Consumerism</li><li>Customer education</li><li>Linear production models</li><li>Decline in transparency</li></ul>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ══ AWARENESS & WELLBEING (deck slide 12) ══ -->
+    <section class="sw-sec" id="wellbeing">
+      <div class="inner">
+        <div class="sw-row sw-row--rev">
+          <div class="sw-row__text">
+            <p class="sw-eyebrow">awareness &amp; wellbeing</p>
+            <h2 class="sw-title">Wellbeing as a deliberate <br>outcome of design</h2>
+            <div class="sw-bar" aria-hidden="true"><span style="flex:74 1 0;background:#000039"></span><span style="flex:28 1 0;background:#00007D"></span><span style="flex:197 1 0;background:#00009C"></span><span style="flex:71 1 0;background:#561215"></span><span style="flex:11 1 0;background:#DBA3A5"></span><span style="flex:83 1 0;background:#3D7C3B"></span></div>
+            <p class="sw-text">We foster human wellbeing through conscious design and heightened awareness of how the products we use every day, and the spaces and rituals around them, shape the way we feel, work and live. We believe design is never neutral: every object, material, proportion and everyday habit either supports people or quietly drains them.</p>
+            <p class="sw-text">Through purposeful product design, we create objects that turn daily rituals into moments of care, like a cup of coffee shared at work. They help businesses move from spaces that simply function to environments that restore, focus and connect people - and prove that sustainable choices for the planet are also healthy choices for the people who use them.</p>
+          </div>
+          <div class="sw-row__fig">
+            <img src="../img/sustainability/wellbeing-value-diagram.svg" alt="Wellbeing by design: products, spaces and rituals support human wellbeing, which drives the wellness economy and creates value for people, brands and business, reinvested in design" loading="lazy" />
+          </div>
+        </div>
+        <div class="sw-facts"><div class="sw-fact"><p class="sw-fact__value">$7.5T</p><p class="sw-fact__desc">global wellness economy in 2025</p></div><div class="sw-fact"><p class="sw-fact__value">$10.9T</p><p class="sw-fact__desc">expected by 2030</p></div><div class="sw-fact"><p class="sw-fact__value">+23%</p><p class="sw-fact__desc">wellness real estate in 2025, the fastest-growing sector</p></div><div class="sw-fact"><p class="sw-fact__value">~4&times;</p><p class="sw-fact__desc">larger than the global pharmaceutical industry</p></div></div>
+        <p class="sw-source">Source: Global Wellness Institute, Global Wellness Economy Monitor 2026.</p>
       </div>
     </section>
 
@@ -233,7 +300,7 @@
       <div class="inner">
         <div class="page-intro-grid" style="align-items: center;">
           <div>
-            <img src="../img/graf-s-once-desktop-3-2.svg" alt="Stakeholder analysis diagram" style="width:100%; height:auto; display:block;" loading="lazy" />
+            <img class="sw-stake" src="../img/graf-s-once-desktop-3-2.svg" alt="Stakeholder analysis diagram" style="width:100%; height:auto; display:block;" loading="lazy" />
           </div>
           <div>
             <p class="section-eyebrow">stakeholder analysis</p>
@@ -285,7 +352,7 @@
             <p class="section-eyebrow">About SDG</p>
             <h2 class="section-title">Sustainable Development Goals</h2>
             <p class="body-text">The SDGs are a comprehensive and ambitious plan of action to address a wide range of global challenges, including ending poverty and hunger, ensuring healthy lives, quality education, achieving gender equality, providing clean water, promoting sustainable economic growth, decent work, and combating climate change.</p>
-            <img src="../img/SDG-all.webp" alt="All Sustainable Development Goals" style="width:100%; height:auto; display:block; margin-top: 32px; " loading="lazy" />
+            <img class="sw-sdg" src="../img/SDG-all.webp" alt="All Sustainable Development Goals" style="width:100%; height:auto; display:block; margin-top: 32px; " loading="lazy" />
             <p style="font-size:13px; opacity:1; margin-top: 12px; text-align: center;">Source: https://sdgs.un.org</p>
           </div>
 
